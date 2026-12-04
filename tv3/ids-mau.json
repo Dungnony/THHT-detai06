@@ -1,0 +1,4 @@
+[
+  {"ca": 1, "kenh": "REST", "request_id": "ID-CUA-TV1", "student_id": "SV000001", "semester": "2026-1", "amount_vnd": 12000000},
+  {"ca": 2, "kenh": "RabbitMQ", "request_id": "ID-CUA-TV2", "student_id": "SV000002", "semester": "2026-1", "amount_vnd": 9750000}
+]

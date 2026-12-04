@@ -1,0 +1,81 @@
+{
+  "_ghi_chu": "Chỉ dùng khi chạy KHÔNG Docker bằng dev/local_stack.py trên Linux. Đặt biến môi trường TV3_CONFIG trỏ tới tệp này.",
+  "urls": {
+    "academic": "http://localhost:8000",
+    "finance": "http://localhost:8001"
+  },
+  "paths": {
+    "sync": "/sync/tuition",
+    "async": "/async/tuition",
+    "create_charge": "/charges",
+    "get_charge": "/charges/{request_id}"
+  },
+  "rabbitmq": {
+    "api": "http://localhost:15672",
+    "user": "tuition_demo",
+    "password": "local_demo_only",
+    "vhost": "/",
+    "queue": "tuition.create"
+  },
+  "services": {
+    "academic": "academic",
+    "finance_api": "finance-api",
+    "finance_worker": "finance-worker",
+    "broker": "rabbitmq"
+  },
+  "database": {
+    "path": ".local/finance.db",
+    "table": "charges"
+  },
+  "commands": {
+    "stop": [
+      "{python}",
+      "dev/local_stack.py",
+      "stop",
+      "{services}"
+    ],
+    "start": [
+      "{python}",
+      "dev/local_stack.py",
+      "start",
+      "{services}"
+    ],
+    "kill": [
+      "{python}",
+      "dev/local_stack.py",
+      "kill",
+      "{services}"
+    ],
+    "recreate_worker": [
+      "{python}",
+      "dev/local_stack.py",
+      "restart-worker"
+    ],
+    "logs": [
+      "{python}",
+      "dev/local_stack.py",
+      "logs",
+      "{service}"
+    ],
+    "count_rows": [
+      "{python}",
+      "-c",
+      "import sqlite3,sys;c=sqlite3.connect(sys.argv[1]);print(c.execute('SELECT COUNT(*) FROM '+sys.argv[2]+' WHERE request_id=?',(sys.argv[3],)).fetchone()[0])",
+      "{db_path}",
+      "{table}",
+      "{request_id}"
+    ],
+    "ps": [
+      "{python}",
+      "dev/local_stack.py",
+      "status"
+    ],
+    "config_json": null,
+    "recreate_finance_api": [
+      "{python}",
+      "dev/local_stack.py",
+      "restart",
+      "finance-api"
+    ]
+  }
+}

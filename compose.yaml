@@ -1,0 +1,74 @@
+name: chu-de-06
+
+x-app-env: &app-env
+  RABBITMQ_URL: amqp://tuition_demo:local_demo_only@rabbitmq:5672/%2F
+  QUEUE_NAME: tuition.create
+  LOG_DIR: /logs
+  TZ_OFFSET_HOURS: "7"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: rabbitmq            # hostname cố định -> dữ liệu broker giữ nguyên sau restart
+    environment:
+      RABBITMQ_DEFAULT_USER: tuition_demo
+      RABBITMQ_DEFAULT_PASS: local_demo_only
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq   # volume riêng của broker (YC06)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  academic:
+    build: .
+    command: uvicorn app.academic:app --host 0.0.0.0 --port 8000
+    environment:
+      <<: *app-env
+      SERVICE_NAME: academic
+      FINANCE_URL: http://finance-api:8001
+      FINANCE_TIMEOUT: "3"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/logs
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  finance-api:
+    build: .
+    command: uvicorn app.finance:app --host 0.0.0.0 --port 8001
+    environment:
+      <<: *app-env
+      SERVICE_NAME: finance-api
+      DB_PATH: /data/finance.db
+      FINANCE_DELAY_SECONDS: ${FINANCE_DELAY_SECONDS:-0}
+    ports:
+      - "8001:8001"
+    volumes:
+      - finance-data:/data                # dùng chung với finance-worker
+      - ./logs:/logs
+
+  finance-worker:
+    build: .
+    command: python -m app.worker
+    environment:
+      <<: *app-env
+      SERVICE_NAME: finance-worker
+      DB_PATH: /data/finance.db
+      ACK_DELAY_SECONDS: ${ACK_DELAY_SECONDS:-0}
+    volumes:
+      - finance-data:/data                # cùng volume với finance-api
+      - ./logs:/logs
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+volumes:
+  rabbitmq-data:
+  finance-data:

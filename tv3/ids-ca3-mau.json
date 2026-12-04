@@ -1,0 +1,5 @@
+[
+  {"request_id": "ID-CA3-1-CUA-TV1", "student_id": "SV000003", "semester": "2026-1", "amount_vnd": 9000001},
+  {"request_id": "ID-CA3-2-CUA-TV1", "student_id": "SV000004", "semester": "2026-1", "amount_vnd": 9000002},
+  {"request_id": "ID-CA3-3-CUA-TV1", "student_id": "SV000005", "semester": "2026-1", "amount_vnd": 9000003}
+]
