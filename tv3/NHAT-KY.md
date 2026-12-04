@@ -39,3 +39,4 @@
 - Xuất báo cáo PDF theo mẫu báo cáo cá nhân (khối tiêu đề, bảng thông tin, Hình – Mô tả – Đoạn mã): `bao-cao/TV3_BaoCao_PhucHoi_XuLyLap.pdf`, 10 trang. Chụp thêm 3 ảnh thật từ Swagger Finance (trang /docs, tra ID ca 1 trả 200, tra ID chưa tạo trả 404). Ô Lớp/Nhóm và link Git để trống, chờ điền.
 - Xuất slide ra `trinh-bay/TV3_Slides_PhucHoi_XuLyLap.pdf` (5 trang 16:9, dựng từ đúng các file của deck).
 - Bìa báo cáo: thêm dòng "Giảng viên hướng dẫn: Nguyễn Huy Trung"; Lớp/Nhóm: "Nhập môn Tích hợp Hệ thống – Nhóm 6 – Lớp 01"; link Git để trống theo yêu cầu. Đã xuất lại PDF (10 trang).
+- Tạo repo git riêng trong `chu-de-06` (nhánh `main`), bỏ `evidence/` khỏi `.gitignore` để đưa bằng chứng `demo/run.py` lên. Commit đầu tiên gồm 86 file; `logs/` và `__pycache__/` không đưa lên. Chưa đẩy lên GitHub.
