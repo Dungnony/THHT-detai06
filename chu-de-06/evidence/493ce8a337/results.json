@@ -1,0 +1,215 @@
+[
+  {
+    "ready": 0,
+    "unacked": 0,
+    "consumers": 1
+  },
+  {
+    "action": "sync",
+    "http": 201,
+    "response": {
+      "request_id": "493ce8a337-S01",
+      "status": "created",
+      "charge": {
+        "request_id": "493ce8a337-S01",
+        "student_id": "SV001",
+        "semester": "2026-1",
+        "amount_vnd": 1500000,
+        "source": "rest",
+        "received_at": "2026-12-05T15:27:30.797+00:00",
+        "created_at": "2026-12-05T15:27:30.797+00:00"
+      },
+      "sent_at": "2026-12-05T15:27:30.771+00:00",
+      "response_at": "2026-12-05T15:27:30.803+00:00"
+    }
+  },
+  {
+    "charge": {
+      "request_id": "493ce8a337-S01",
+      "student_id": "SV001",
+      "semester": "2026-1",
+      "amount_vnd": 1500000,
+      "source": "rest",
+      "received_at": "2026-12-05T15:27:30.797+00:00",
+      "created_at": "2026-12-05T15:27:30.797+00:00"
+    }
+  },
+  {
+    "action": "async",
+    "http": 202,
+    "response": {
+      "request_id": "493ce8a337-A01",
+      "status": "accepted",
+      "sent_at": "2026-12-05T15:27:30.842+00:00",
+      "confirmed_at": "2026-12-05T15:27:30.851+00:00",
+      "response_at": "2026-12-05T15:27:30.851+00:00"
+    }
+  },
+  {
+    "charge": {
+      "request_id": "493ce8a337-A01",
+      "student_id": "SV001",
+      "semester": "2026-1",
+      "amount_vnd": 1500000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:27:30.849+00:00",
+      "created_at": "2026-12-05T15:27:30.850+00:00"
+    }
+  },
+  {
+    "action": "sync",
+    "http": 503,
+    "response": {
+      "request_id": "493ce8a337-DOWN",
+      "detail": "Không kết nối được Finance",
+      "sent_at": "2026-12-05T15:27:34.246+00:00",
+      "response_at": "2026-12-05T15:27:42.255+00:00"
+    }
+  },
+  {
+    "action": "async",
+    "http": 202,
+    "response": {
+      "request_id": "493ce8a337-Q0",
+      "status": "accepted",
+      "sent_at": "2026-12-05T15:27:42.259+00:00",
+      "confirmed_at": "2026-12-05T15:27:42.267+00:00",
+      "response_at": "2026-12-05T15:27:42.267+00:00"
+    }
+  },
+  {
+    "action": "async",
+    "http": 202,
+    "response": {
+      "request_id": "493ce8a337-Q1",
+      "status": "accepted",
+      "sent_at": "2026-12-05T15:27:42.270+00:00",
+      "confirmed_at": "2026-12-05T15:27:42.277+00:00",
+      "response_at": "2026-12-05T15:27:42.277+00:00"
+    }
+  },
+  {
+    "action": "async",
+    "http": 202,
+    "response": {
+      "request_id": "493ce8a337-Q2",
+      "status": "accepted",
+      "sent_at": "2026-12-05T15:27:42.281+00:00",
+      "confirmed_at": "2026-12-05T15:27:42.289+00:00",
+      "response_at": "2026-12-05T15:27:42.289+00:00"
+    }
+  },
+  {
+    "ready": 3,
+    "unacked": 0,
+    "consumers": 0
+  },
+  {
+    "charge": {
+      "request_id": "493ce8a337-Q0",
+      "student_id": "SV001",
+      "semester": "2026-1",
+      "amount_vnd": 1500000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:27:44.249+00:00",
+      "created_at": "2026-12-05T15:27:44.250+00:00"
+    }
+  },
+  {
+    "charge": {
+      "request_id": "493ce8a337-Q1",
+      "student_id": "SV001",
+      "semester": "2026-1",
+      "amount_vnd": 1500000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:27:44.258+00:00",
+      "created_at": "2026-12-05T15:27:44.258+00:00"
+    }
+  },
+  {
+    "charge": {
+      "request_id": "493ce8a337-Q2",
+      "student_id": "SV001",
+      "semester": "2026-1",
+      "amount_vnd": 1500000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:27:44.262+00:00",
+      "created_at": "2026-12-05T15:27:44.262+00:00"
+    }
+  },
+  {
+    "ready": 0,
+    "unacked": 0,
+    "consumers": 1
+  },
+  {
+    "action": "async",
+    "http": 202,
+    "response": {
+      "request_id": "493ce8a337-P01",
+      "status": "accepted",
+      "sent_at": "2026-12-05T15:27:49.181+00:00",
+      "confirmed_at": "2026-12-05T15:27:49.191+00:00",
+      "response_at": "2026-12-05T15:27:49.191+00:00"
+    }
+  },
+  {
+    "ready": 1,
+    "unacked": 0,
+    "consumers": 0
+  },
+  {
+    "ready": 1,
+    "unacked": 0,
+    "consumers": 0
+  },
+  {
+    "charge": {
+      "request_id": "493ce8a337-P01",
+      "student_id": "SV001",
+      "semester": "2026-1",
+      "amount_vnd": 1500000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:27:58.479+00:00",
+      "created_at": "2026-12-05T15:27:58.479+00:00"
+    }
+  },
+  {
+    "action": "async",
+    "http": 202,
+    "response": {
+      "request_id": "493ce8a337-D01",
+      "status": "accepted",
+      "sent_at": "2026-12-05T15:27:59.166+00:00",
+      "confirmed_at": "2026-12-05T15:27:59.177+00:00",
+      "response_at": "2026-12-05T15:27:59.177+00:00"
+    }
+  },
+  {
+    "action": "async",
+    "http": 202,
+    "response": {
+      "request_id": "493ce8a337-D01",
+      "status": "accepted",
+      "sent_at": "2026-12-05T15:27:59.180+00:00",
+      "confirmed_at": "2026-12-05T15:27:59.189+00:00",
+      "response_at": "2026-12-05T15:27:59.189+00:00"
+    }
+  },
+  {
+    "charge": {
+      "request_id": "493ce8a337-D01",
+      "student_id": "SV001",
+      "semester": "2026-1",
+      "amount_vnd": 1500000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:27:59.175+00:00",
+      "created_at": "2026-12-05T15:27:59.175+00:00"
+    }
+  },
+  {
+    "ready": 0,
+    "unacked": 0,
+    "consumers": 1
+  }
+]

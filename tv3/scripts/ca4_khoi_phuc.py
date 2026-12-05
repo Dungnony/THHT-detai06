@@ -47,8 +47,10 @@ def main():
         print("2) Gửi 1 yêu cầu REST khi Finance dừng")
         p = t.payload(t.new_id("CA3R"))
         c, b, ms = t.send_sync(p)
-        out["rest_khi_dung"] = {"payload": p, "http": c, "body": b, "ms": ms}
-        t.check(checks, "REST khi Finance dừng trả 503 hoặc 504", c in (503, 504), f"nhận {c}")
+        ms_academic = t.ms_between(b.get("sent_at"), b.get("response_at"))
+        out["rest_khi_dung"] = {"payload": p, "http": c, "body": b, "ms": ms, "ms_academic": ms_academic}
+        t.check(checks, "REST khi Finance dừng trả 503 hoặc 504", c in (503, 504),
+                f"nhận {c} sau {ms_academic} ms (Academic đo)")
 
         print("3) Gửi 3 yêu cầu async khi Finance dừng")
         items = []
@@ -98,7 +100,9 @@ def main():
             "request_id": it["request_id"], "http_gui": it.get("http"), "http_tra": code, "khop": not lech,
             "sent_at": it.get("sent_at"), "confirmed_at": it.get("confirmed_at"),
             "received_at": charge.get("received_at") if code == 200 else None,
-            "processed_at": charge.get("processed_at") if code == 200 else None,
+            "created_at": charge.get("created_at") if code == 200 else None,
+            # processed_at chỉ có trong log Finance (sau commit), không nằm trong bảng của mã chung
+            "processed_at": (charge.get("processed_at") or t.commit_at(it["request_id"])) if code == 200 else None,
             "so_lan_created": sum(1 for e in evs if t.event_name(e) == "created"),
             "so_dong_sqlite": t.count_rows(it["request_id"]),
         })

@@ -1,8 +1,9 @@
 {
-  "_ghi_chu": "Cấu hình cho Docker Compose. Nếu nhóm dùng mã nguồn khác, chỉ cần sửa tên service, đường dẫn API, đường dẫn SQLite và tên bảng ở đây. Log đọc từ thư mục logs/ (bind mount) để không mất khi container được tạo lại; nếu mã nguồn không ghi log ra logs/, đổi 'logs' thành nội dung của 'logs_neu_ma_nguon_khac'.",
+  "_ghi_chu": "Dùng 127.0.0.1 thay cho localhost: compose chỉ mở cổng trên 127.0.0.1, gọi localhost trên Windows thử IPv6 trước và mất thêm khoảng 2 giây. Cấu hình cho mã nguồn chung của nhóm (thư mục chu-de-06/, Docker Compose project 'tuition-middleware'). Các lệnh docker compose chạy trong thư mục 'compose_dir' (tính từ gốc repo). Mã chung ghi log JSON ra stdout nên log đọc bằng 'docker compose logs'. Phần E, F của ca 6 dùng tv3-tre.override.yaml để chèn độ trễ mà không sửa mã chung.",
+  "compose_dir": "chu-de-06",
   "urls": {
-    "academic": "http://localhost:8000",
-    "finance": "http://localhost:8001"
+    "academic": "http://127.0.0.1:8000",
+    "finance": "http://127.0.0.1:8001"
   },
   "paths": {
     "sync": "/sync/tuition",
@@ -11,7 +12,7 @@
     "get_charge": "/charges/{request_id}"
   },
   "rabbitmq": {
-    "api": "http://localhost:15672",
+    "api": "http://127.0.0.1:15672",
     "user": "tuition_demo",
     "password": "local_demo_only",
     "vhost": "/",
@@ -28,80 +29,20 @@
     "table": "charges"
   },
   "commands": {
-    "stop": [
-      "docker",
-      "compose",
-      "stop",
-      "{services}"
-    ],
-    "start": [
-      "docker",
-      "compose",
-      "start",
-      "{services}"
-    ],
-    "kill": [
-      "docker",
-      "compose",
-      "kill",
-      "{services}"
-    ],
-    "recreate_worker": [
-      "docker",
-      "compose",
-      "up",
-      "-d",
-      "--no-deps",
-      "--force-recreate",
-      "finance-worker"
-    ],
-    "logs": [
-      "{python}",
-      "-c",
-      "import sys;f='logs/'+sys.argv[1]+'.log';import os;print(open(f,encoding='utf-8').read() if os.path.exists(f) else '')",
-      "{service}"
-    ],
-    "count_rows": [
-      "docker",
-      "compose",
-      "exec",
-      "-T",
-      "finance-api",
-      "python",
-      "-c",
-      "import sqlite3,sys;c=sqlite3.connect(sys.argv[1]);print(c.execute('SELECT COUNT(*) FROM '+sys.argv[2]+' WHERE request_id=?',(sys.argv[3],)).fetchone()[0])",
-      "{db_path}",
-      "{table}",
-      "{request_id}"
-    ],
-    "ps": [
-      "docker",
-      "compose",
-      "ps"
-    ],
-    "config_json": [
-      "docker",
-      "compose",
-      "config",
-      "--format",
-      "json"
-    ],
-    "recreate_finance_api": [
-      "docker",
-      "compose",
-      "up",
-      "-d",
-      "--no-deps",
-      "--force-recreate",
-      "finance-api"
-    ],
-    "logs_neu_ma_nguon_khac": [
-      "docker",
-      "compose",
-      "logs",
-      "--no-color",
-      "--no-log-prefix",
-      "{service}"
-    ]
+    "stop": ["docker", "compose", "stop", "{services}"],
+    "start": ["docker", "compose", "start", "{services}"],
+    "kill": ["docker", "compose", "kill", "{services}"],
+    "recreate_worker": ["docker", "compose", "up", "-d", "--no-deps", "--force-recreate", "finance-worker"],
+    "recreate_finance_api": ["docker", "compose", "up", "-d", "--no-deps", "--force-recreate", "finance-api"],
+    "tre_worker": ["docker", "compose", "-f", "compose.yaml", "-f", "../tv3/scripts/tv3-tre.override.yaml",
+                   "up", "-d", "--no-deps", "--force-recreate", "finance-worker"],
+    "tre_finance_api": ["docker", "compose", "-f", "compose.yaml", "-f", "../tv3/scripts/tv3-tre.override.yaml",
+                        "up", "-d", "--no-deps", "--force-recreate", "finance-api"],
+    "logs": ["docker", "compose", "logs", "--no-color", "--no-log-prefix", "{service}"],
+    "count_rows": ["docker", "compose", "exec", "-T", "finance-api", "python", "-c",
+                   "import sqlite3,sys;c=sqlite3.connect(sys.argv[1]);print(c.execute('SELECT COUNT(*) FROM '+sys.argv[2]+' WHERE request_id=?',(sys.argv[3],)).fetchone()[0])",
+                   "{db_path}", "{table}", "{request_id}"],
+    "ps": ["docker", "compose", "ps"],
+    "config_json": ["docker", "compose", "config", "--format", "json"]
   }
 }

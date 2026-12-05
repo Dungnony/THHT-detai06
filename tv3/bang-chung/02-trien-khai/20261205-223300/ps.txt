@@ -1,0 +1,5 @@
+NAME                                  IMAGE                          COMMAND                  SERVICE          CREATED          STATUS                   PORTS
+tuition-middleware-academic-1         tuition-middleware-app:local   "uvicorn app.academi…"   academic         6 minutes ago    Up 6 minutes             127.0.0.1:8000->8000/tcp
+tuition-middleware-finance-api-1      tuition-middleware-app:local   "uvicorn app.finance…"   finance-api      11 seconds ago   Up 10 seconds            127.0.0.1:8001->8000/tcp
+tuition-middleware-finance-worker-1   tuition-middleware-app:local   "python -m app.worker"   finance-worker   29 seconds ago   Up 28 seconds            
+tuition-middleware-rabbitmq-1         rabbitmq:4.4.1-management      "docker-entrypoint.s…"   rabbitmq         6 minutes ago    Up 5 minutes (healthy)   127.0.0.1:15672->15672/tcp

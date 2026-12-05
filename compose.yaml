@@ -1,3 +1,4 @@
+# BẢN CŨ (dựng lại trước khi có mã chung). Hệ thống chính thức: chu-de-06/compose.yaml
 name: chu-de-06
 
 x-app-env: &app-env

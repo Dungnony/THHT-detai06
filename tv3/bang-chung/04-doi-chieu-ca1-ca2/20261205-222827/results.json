@@ -1,0 +1,64 @@
+{
+  "case": "04-doi-chieu-ca1-ca2",
+  "saved_at": "2026-12-05T22:28:27.023+07:00",
+  "config": "config.json",
+  "ket_luan": "ĐẠT",
+  "tieu_chi": [
+    {
+      "tieu_chi": "Ca 1: gửi trả 201",
+      "dat": true,
+      "chi_tiet": "nhận 201"
+    },
+    {
+      "tieu_chi": "Ca 1: TV3-CA1-1205222818-924 có trong Finance và khớp payload",
+      "dat": true,
+      "chi_tiet": "GET 200, lệch: không"
+    },
+    {
+      "tieu_chi": "Ca 2: gửi trả 202",
+      "dat": true,
+      "chi_tiet": "nhận 202"
+    },
+    {
+      "tieu_chi": "Ca 2: TV3-CA2-1205222820-802 có trong Finance và khớp payload",
+      "dat": true,
+      "chi_tiet": "GET 200, lệch: không"
+    }
+  ],
+  "doi_chieu": [
+    {
+      "ca": 1,
+      "kenh": "REST",
+      "request_id": "TV3-CA1-1205222818-924",
+      "http_gui": 201,
+      "http_tra": 200,
+      "khop": true,
+      "truong_lech": [],
+      "sent_at": "2026-12-05T15:28:20.195+00:00",
+      "response_at": "2026-12-05T15:28:20.207+00:00",
+      "confirmed_at": null,
+      "received_at": "2026-12-05T15:28:20.201+00:00",
+      "created_at": "2026-12-05T15:28:20.202+00:00",
+      "processed_at": "2026-12-05T15:28:20.205+00:00",
+      "ms_den_phan_hoi": 12,
+      "ms_den_commit": 10
+    },
+    {
+      "ca": 2,
+      "kenh": "RabbitMQ",
+      "request_id": "TV3-CA2-1205222820-802",
+      "http_gui": 202,
+      "http_tra": 200,
+      "khop": true,
+      "truong_lech": [],
+      "sent_at": "2026-12-05T15:28:22.257+00:00",
+      "response_at": "2026-12-05T15:28:22.265+00:00",
+      "confirmed_at": "2026-12-05T15:28:22.265+00:00",
+      "received_at": "2026-12-05T15:28:22.264+00:00",
+      "created_at": "2026-12-05T15:28:22.264+00:00",
+      "processed_at": "2026-12-05T15:28:22.271+00:00",
+      "ms_den_phan_hoi": 8,
+      "ms_den_commit": 14
+    }
+  ]
+}

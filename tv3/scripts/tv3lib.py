@@ -3,8 +3,8 @@
 Chỉ dùng thư viện chuẩn Python và chỉ giao tiếp với hệ thống qua:
   - HTTP API của Academic / Finance,
   - RabbitMQ Management API,
-  - các lệnh điều khiển khai báo trong config.json (mặc định: docker compose).
-Nhờ vậy, khi nhóm dùng mã nguồn khác, chỉ cần sửa config.json là chạy được.
+  - các lệnh điều khiển khai báo trong config.json (docker compose, chạy trong thư mục compose_dir).
+Không import hay sửa mã nguồn chung; khi mã nguồn đổi chỗ, chỉ cần sửa config.json.
 """
 import json
 import os
@@ -25,6 +25,8 @@ TZ = timezone(timedelta(hours=7))
 CONFIG_PATH = os.environ.get("TV3_CONFIG") or os.path.join(HERE, "config.json")
 with open(CONFIG_PATH, encoding="utf-8") as _f:
     CFG = json.load(_f)
+# Thư mục chứa compose.yaml của hệ thống cần kiểm thử (mã nguồn chung của nhóm).
+COMPOSE_DIR = os.path.normpath(os.path.join(ROOT, CFG.get("compose_dir", ".")))
 
 # Mọi đích đều ở máy cục bộ -> bỏ qua proxy hệ thống.
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -198,7 +200,7 @@ def run_cmd(key: str, extra_env: dict | None = None, check: bool = False, **subs
     subs.setdefault("python", sys.executable)
     cmd = _expand(template, subs)
     env = {**os.environ, **(extra_env or {})}
-    r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True,
+    r = subprocess.run(cmd, cwd=COMPOSE_DIR, env=env, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     if check and r.returncode != 0:
         raise RuntimeError(f"Lệnh lỗi ({r.returncode}): {' '.join(cmd)}\n{r.stderr}")
@@ -226,9 +228,10 @@ def count_rows(request_id: str):
         return None
 
 
-def worker_events(request_id: str) -> list[dict]:
-    """Các dòng log của worker có chứa request_id. Log JSON được tách thành dict."""
-    r = run_cmd("logs", service=svc("finance_worker"))
+def service_events(service_key: str, request_id: str) -> list[dict]:
+    """Các sự kiện log JSON của một service có request_id đúng bằng request_id.
+    Dòng không phải JSON (log truy cập của uvicorn...) bị bỏ qua."""
+    r = run_cmd("logs", service=svc(service_key))
     if r is None:
         return []
     events = []
@@ -236,18 +239,36 @@ def worker_events(request_id: str) -> list[dict]:
         if request_id not in line:
             continue
         i = line.find("{")
+        if i < 0:
+            continue
         try:
-            events.append(json.loads(line[i:]) if i >= 0 else {"raw": line})
+            e = json.loads(line[i:])
         except ValueError:
-            events.append({"raw": line})
+            continue
+        if e.get("request_id") == request_id:
+            events.append(e)
     return events
+
+
+def worker_events(request_id: str) -> list[dict]:
+    return service_events("finance_worker", request_id)
+
+
+def commit_at(request_id: str) -> str | None:
+    """Mốc processed_at (ghi sau commit) trong log Finance: finance-api cho REST, finance-worker cho RabbitMQ.
+    Mã chung không lưu processed_at trong bảng, chỉ ghi vào log sự kiện 'created'."""
+    for key in ("finance_api", "finance_worker"):
+        for e in service_events(key, request_id):
+            if e.get("event") == "created" and e.get("processed_at"):
+                return e["processed_at"]
+    return None
 
 
 def event_name(e: dict) -> str:
     if "event" in e:
         return e["event"]
     raw = e.get("raw", "").lower()
-    for word in ("duplicate", "conflict", "created", "received", "acked"):
+    for word in ("duplicate", "conflict", "created", "received", "rejected"):
         if word in raw:
             return word
     return "?"

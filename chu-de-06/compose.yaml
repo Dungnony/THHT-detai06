@@ -1,0 +1,51 @@
+name: tuition-middleware
+x-app: &app
+  image: tuition-middleware-app:local
+  pull_policy: never
+x-broker-env: &broker-env
+  RABBITMQ_USER: ${RABBITMQ_USER:-tuition_demo}
+  RABBITMQ_PASS: ${RABBITMQ_PASS:-local_demo_only}
+  RABBITMQ_HOST: rabbitmq
+  QUEUE_NAME: tuition.create
+services:
+  rabbitmq:
+    image: rabbitmq:4.4.1-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-tuition_demo}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-local_demo_only}
+    ports: ["127.0.0.1:15672:15672"]
+    volumes: ["rabbitmq_data:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  finance-api:
+    <<: *app
+    command: ["uvicorn", "app.finance:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment: {DB_PATH: /data/finance.db}
+    volumes: ["finance_data:/data"]
+    ports: ["127.0.0.1:8001:8000"]
+  finance-worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+    environment:
+      <<: *broker-env
+      DB_PATH: /data/finance.db
+    volumes: ["finance_data:/data"]
+  academic:
+    <<: *app
+    build: .
+    pull_policy: build
+    command: ["uvicorn", "app.academic:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *broker-env
+      FINANCE_URL: http://finance-api:8000
+      HTTP_TIMEOUT_SECONDS: ${HTTP_TIMEOUT_SECONDS:-3}
+    ports: ["127.0.0.1:8000:8000"]
+volumes:
+  rabbitmq_data:
+  finance_data:

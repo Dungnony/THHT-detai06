@@ -1,0 +1,84 @@
+{
+  "case": "02-trien-khai",
+  "saved_at": "2026-12-05T22:28:18.013+07:00",
+  "config": "config.json",
+  "health": {
+    "academic_docs": 200,
+    "finance_docs": 200
+  },
+  "tra_id_chua_tao": {
+    "http": 404,
+    "body": {
+      "detail": "Chưa tìm thấy khoản thu"
+    },
+    "ms": 2018
+  },
+  "tao_va_tra": {
+    "payload": {
+      "request_id": "TV3-TK-1205222811-860",
+      "student_id": "SV838083",
+      "semester": "2026-1",
+      "amount_vnd": 8500000
+    },
+    "sync_http": 201,
+    "get_http": 200,
+    "charge": {
+      "request_id": "TV3-TK-1205222811-860",
+      "student_id": "SV838083",
+      "semester": "2026-1",
+      "amount_vnd": 8500000,
+      "source": "rest",
+      "received_at": "2026-12-05T15:28:13.596+00:00",
+      "created_at": "2026-12-05T15:28:13.596+00:00"
+    }
+  },
+  "queue": {
+    "at": "2026-12-05T22:28:17.749+07:00",
+    "exists": true,
+    "durable": true,
+    "ready": 0,
+    "unacked": 0,
+    "consumers": 1
+  },
+  "volumes": {
+    "finance-api": [
+      "finance_data:/data"
+    ],
+    "finance-worker": [
+      "finance_data:/data"
+    ]
+  },
+  "ket_luan": "ĐẠT",
+  "tieu_chi": [
+    {
+      "tieu_chi": "Academic /docs mở được (cổng 8000)",
+      "dat": true,
+      "chi_tiet": ""
+    },
+    {
+      "tieu_chi": "Finance /docs mở được (cổng 8001)",
+      "dat": true,
+      "chi_tiet": ""
+    },
+    {
+      "tieu_chi": "Tra ID chưa tạo trả 404",
+      "dat": true,
+      "chi_tiet": "nhận 404"
+    },
+    {
+      "tieu_chi": "API tra cứu trả đúng khoản thu vừa tạo",
+      "dat": true,
+      "chi_tiet": "sync 201, get 200"
+    },
+    {
+      "tieu_chi": "Queue tuition.create durable và có consumer",
+      "dat": true,
+      "chi_tiet": "{\"at\": \"2026-12-05T22:28:17.749+07:00\", \"exists\": true, \"durable\": true, \"ready\": 0, \"unacked\": 0, \"consumers\": 1}"
+    },
+    {
+      "tieu_chi": "finance-api và finance-worker dùng chung volume",
+      "dat": true,
+      "chi_tiet": "{'finance-api': ['finance_data:/data'], 'finance-worker': ['finance_data:/data']}"
+    }
+  ]
+}

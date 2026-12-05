@@ -51,7 +51,9 @@ def main():
             "sent_at": it.get("sent_at"), "response_at": it.get("response_at"),
             "confirmed_at": it.get("confirmed_at"),
             "received_at": charge.get("received_at") if code == 200 else None,
-            "processed_at": charge.get("processed_at") if code == 200 else None,
+            "created_at": charge.get("created_at") if code == 200 else None,
+            # processed_at không nằm trong bảng của mã chung, chỉ có trong log Finance (sau commit)
+            "processed_at": (charge.get("processed_at") or t.commit_at(it["request_id"])) if code == 200 else None,
         }
         row["ms_den_phan_hoi"] = t.ms_between(row["sent_at"], row["response_at"])
         row["ms_den_commit"] = t.ms_between(row["sent_at"], row["processed_at"])

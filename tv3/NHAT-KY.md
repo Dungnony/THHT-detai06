@@ -41,3 +41,20 @@
 - Bìa báo cáo: thêm dòng "Giảng viên hướng dẫn: Nguyễn Huy Trung"; Lớp/Nhóm: "Nhập môn Tích hợp Hệ thống – Nhóm 6 – Lớp 01"; link Git để trống theo yêu cầu. Đã xuất lại PDF (10 trang).
 - Tạo repo git riêng trong `chu-de-06` (nhánh `main`), bỏ `evidence/` khỏi `.gitignore` để đưa bằng chứng `demo/run.py` lên. Commit đầu tiên gồm 86 file; `logs/` và `__pycache__/` không đưa lên. Đã đẩy lên https://github.com/Dungnony/THHT-detai06 (nhánh `main`).
 - Điền link repository vào bìa báo cáo, xuất lại PDF (10 trang).
+
+## 2026-12-05 – Chuyển sang mã nguồn chung của nhóm
+- Nhóm đưa mã nguồn chung vào `chu-de-06/` (Compose project `tuition-middleware`, RabbitMQ 4.4.1, cổng chỉ mở trên 127.0.0.1). Build và chạy **không sửa dòng nào**. Lúc build có lỗi mạng tạm thời (kéo image RabbitMQ bị "short read", pip "Network is unreachable"); chạy lại thì qua.
+- `chu-de-06/demo/run.py`: 6/6 (`chu-de-06/evidence/493ce8a337`).
+- Khác biệt của mã chung so với bản dựng lại, đã chỉnh script TV3 cho khớp (không đổi hợp đồng chung):
+  - Log JSON ra stdout → đọc bằng `docker compose logs`; `config.json` thêm `"compose_dir": "chu-de-06"`.
+  - Bảng `charges` không có `processed_at`, `send_id`; cột kênh là `source` (`rest`/`amqp`). `processed_at` lấy từ sự kiện `created` trong log (`tv3lib.commit_at`). Thời gian log theo UTC.
+  - Ghi bằng `INSERT ... ON CONFLICT DO NOTHING` (không có `BEGIN IMMEDIATE`). Xung đột qua queue: worker log `conflict` rồi `rejected` (`basic_reject(requeue=False)`), không có sự kiện `acked`.
+  - Không có biến tạo độ trễ → thêm `scripts/tv3-tre.override.yaml` + `scripts/tre.py` để chèn độ trễ cho phần E, F của ca 6 bằng cách thay lệnh khởi động container; xong thì tạo lại bằng `compose.yaml` gốc. Script đọc log **trước** khi tạo lại container (tạo lại thì log cũ mất).
+- Phát hiện: gọi `localhost` từ Windows chậm thêm khoảng 2 s (thử IPv6 trước, đo 2 041 ms so với 20 ms với 127.0.0.1). Đổi `config.json` sang `127.0.0.1`. Lượt `02-trien-khai/20261205-222818`, `04-doi-chieu-ca1-ca2/20261205-222827`, `05-ca4-khoi-phuc/20261205-223130` chạy với localhost nên **không dùng** (số Academic đo không bị ảnh hưởng, chỉ số đo phía client).
+- Lượt chính thức (127.0.0.1): kiểm tra triển khai 6/6 (`20261205-223300`), đối chiếu ca 1–2 4/4 (`20261205-223301`), ca 3+4 9/9 (`20261205-223403`, có ảnh queue 22:33:28 và 22:34:03), ca 6 **16/16** (`20261205-223251`).
+- REST khi Finance dừng: 503 sau **4 006 ms** (Academic đo). Đo trong container `academic`: tra tên `finance-api` mất 4 006 ms rồi báo `No address associated with hostname`; httpx `ConnectError` sau 4 038 ms. Con số 8 s ngày 04/12 là của bản dựng lại.
+- Cập nhật theo lượt mới: `bao-cao/01` (viết lại theo mã chung), `02`, `03`, `bang-doi-chieu-id.md`, `trinh-bay/ket-luan.md`, `slides.md`, `van-dap.md` (câu 3, 4, 7, 9, 11–14), `kich-ban-demo-3-phut.md`, `tv3/README.md`; báo cáo PDF (10 trang) và slide PDF (5 trang) xuất lại với số và ảnh mới.
+- `tong_hop.py`: đổi giờ UTC sang giờ Việt Nam, dùng số Academic đo cho ca 3 và 6F. Ô `processed_at` của ca 6A để trống vì log worker của lượt `223251` đã mất khi phần E tạo lại worker; `ca6_xu_ly_lap.py` nay đọc `processed_at` của phần A ngay sau phần A (áp dụng từ lượt chạy sau).
+- Bản dựng lại cũ ở gốc repo (`app/`, `compose.yaml`, `demo/`, `Dockerfile`, `evidence/`, bằng chứng TV3 ngày 03–04/12) vẫn còn, chờ nhóm quyết định xóa hay giữ làm tham khảo.
+- Deck trên claude.ai (link ở mục 04/12) **chưa cập nhật**, vẫn là số cũ; dùng tệp `trinh-bay/TV3_Slides_PhucHoi_XuLyLap.pdf`.
+- Theo quyết định của người dùng: **giữ** bản dựng lại cũ, ghi rõ là bản cũ (khung lưu ý đầu `README.md` gốc, tệp `BAN-CU.md` trong `app/`, `demo/`, `dev/`, `evidence/`, dòng chú thích đầu `compose.yaml` và `Dockerfile` gốc). Commit và đẩy lên GitHub cùng thư mục mã chung `chu-de-06/`.

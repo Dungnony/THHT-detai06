@@ -17,7 +17,7 @@ Phạm vi: YC02, YC05, YC07, YC08. Gồm tra cứu khoản thu, phục hồi sau
 | `bang-chung/` | Kết quả mỗi lần chạy script (`results.json` + log) |
 
 ## Chạy trên máy có Docker
-Chạy từ thư mục `chu-de-06`, sau khi `docker compose up -d --build`:
+Mã nguồn chung của nhóm nằm ở `chu-de-06/` (trong repo này). Khởi động hệ thống trong thư mục đó: `docker compose up -d --build`. Sau đó chạy các script từ **gốc repo**; `config.json` có `"compose_dir": "chu-de-06"` nên script tự chạy `docker compose` trong thư mục mã chung:
 
 ```
 python tv3/scripts/kiem_tra_trien_khai.py
@@ -28,19 +28,22 @@ python tv3/scripts/tong_hop.py
 ```
 Các script chỉ cần Python 3.10 trở lên, không cần cài thêm thư viện. Trên Windows có thể phải gõ `py` thay cho `python`.
 
-Sau khi chạy, mở `bao-cao/bang-doi-chieu-id.md` để lấy số liệu mới. Rồi sửa các **số in nghiêng** trong `bao-cao/02-…`, `03-…` và `trinh-bay/` cho khớp. Số hiện có là của lượt chạy bằng Docker Compose ngày 04/12 (Docker Desktop trên Windows).
+Sau khi chạy, mở `bao-cao/bang-doi-chieu-id.md` để lấy số liệu mới. Rồi sửa các **số in nghiêng** trong `bao-cao/02-…`, `03-…` và `trinh-bay/` cho khớp. Số hiện có là của lượt chạy mã nguồn chung bằng Docker Compose ngày 05/12/2026 (Docker Desktop trên Windows, RabbitMQ 4.4.1).
+
+Lưu ý: `config.json` gọi `127.0.0.1` chứ không gọi `localhost`. Compose chỉ mở cổng trên 127.0.0.1, còn trên Windows `localhost` được thử IPv6 trước nên mỗi yêu cầu chậm thêm khoảng 2 giây, làm sai số đo phía client.
 
 Trên Windows, nếu terminal được mở trước khi cài Docker Desktop thì `docker` chưa có trong PATH. Mở terminal mới, hoặc chạy trước: `$env:PATH="C:\Program Files\Docker\Docker\resources\bin;$env:PATH"`.
 
 ## Ghép với TV1 và TV2
-Các script chỉ giao tiếp qua **hợp đồng chung** của nhóm: endpoint `/sync/tuition`, `/async/tuition`, `/charges/{request_id}`; queue `tuition.create`; tài khoản `tuition_demo`; tên service `academic`, `finance-api`, `finance-worker`, `rabbitmq`. Mọi ID của TV3 bắt đầu bằng `TV3-`, nên không lẫn với dữ liệu của TV1 (`demo/run.py` dùng `RUN-`) và TV2.
+Các script chỉ giao tiếp qua **hợp đồng chung** của nhóm: endpoint `/sync/tuition`, `/async/tuition`, `/charges/{request_id}`; queue `tuition.create`; tài khoản `tuition_demo`; tên service `academic`, `finance-api`, `finance-worker`, `rabbitmq`. Mọi ID của TV3 bắt đầu bằng `TV3-`, nên không lẫn với dữ liệu của `chu-de-06/demo/run.py` (ID bắt đầu bằng mã lượt chạy, vd. `493ce8a337-`) và của TV1, TV2.
 
-- **Nhóm dùng bộ mã này:** chạy được ngay.
-- **Nhóm tìm lại được mã gốc (bản ChatGPT):** chép thư mục `tv3/` sang mã gốc. Sửa `tv3/scripts/config.json` nếu khác ở: đường dẫn SQLite (`database.path`), tên bảng (`database.table`), tên service, hoặc log (nếu mã gốc không ghi ra `logs/`, đổi `commands.logs` thành `commands.logs_neu_ma_nguon_khac`). Phần E và F cần biến `ACK_DELAY_SECONDS` / `FINANCE_DELAY_SECONDS`; mã gốc không có thì bỏ hai cờ đó, phần A–D vẫn chạy.
+- **Mã nguồn chung (`chu-de-06/`):** đã chạy được ngày 05/12, **không sửa dòng nào** của mã chung. Log đọc bằng `docker compose logs` (mã chung ghi JSON ra stdout). `processed_at` không có trong bảng `charges` nên script lấy từ sự kiện `created` trong log.
+- **Phần E, F của ca 6:** mã chung không có biến tạo độ trễ, nên TV3 dùng `scripts/tv3-tre.override.yaml` + `scripts/tre.py`. Tệp override chỉ thay lệnh khởi động container `finance-worker`/`finance-api` để bọc hàm `database.record` (ngủ sau COMMIT hoặc trước khi ghi). Xong phần đó, script tạo lại container bằng `compose.yaml` gốc.
 - **Nhận ID của TV1:** lưu vào `tv3/ids-ca3.json` theo mẫu `ids-ca3-mau.json` (ca 4), hoặc `tv3/ids-ca1-ca2.json` theo mẫu `ids-mau.json` (đối chiếu), rồi chạy với `--ids-file` / `--input`.
 - **Thứ tự trong buổi demo chung:** TV1 dừng Finance và gửi (ca 3) → TV2 chụp queue Ready = 3 → TV3 chạy `ca4_khoi_phuc.py --ids-file tv3/ids-ca3.json`. Không chạy script TV3 cùng lúc với `demo/run.py`.
 
-## Chạy không Docker (chỉ Linux)
+## Chạy không Docker (chỉ Linux, bản dựng lại cũ)
+Phần này chỉ áp dụng cho bản dựng lại ở gốc repo (`app/`, `dev/`) dùng trước khi có mã chung, không dùng cho `chu-de-06/`.
 ```
 python3 dev/local_stack.py up
 export TV3_CONFIG=tv3/scripts/config.local-linux.json

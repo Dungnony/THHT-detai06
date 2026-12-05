@@ -1,0 +1,42 @@
+finance-worker-1  | {"ts": "2026-12-05T15:27:30.850+00:00", "event": "received", "source": "amqp", "request_id": "493ce8a337-A01", "received_at": "2026-12-05T15:27:30.849+00:00", "redelivered": false}
+finance-worker-1  | {"ts": "2026-12-05T15:27:30.856+00:00", "event": "created", "request_id": "493ce8a337-A01", "source": "amqp", "received_at": "2026-12-05T15:27:30.849+00:00", "processed_at": "2026-12-05T15:27:30.856+00:00"}
+finance-worker-1  | {"ts": "2026-12-05T15:27:44.249+00:00", "event": "received", "source": "amqp", "request_id": "493ce8a337-Q0", "received_at": "2026-12-05T15:27:44.249+00:00", "redelivered": false}
+finance-worker-1  | {"ts": "2026-12-05T15:27:44.257+00:00", "event": "created", "request_id": "493ce8a337-Q0", "source": "amqp", "received_at": "2026-12-05T15:27:44.249+00:00", "processed_at": "2026-12-05T15:27:44.257+00:00"}
+finance-worker-1  | {"ts": "2026-12-05T15:27:44.258+00:00", "event": "received", "source": "amqp", "request_id": "493ce8a337-Q1", "received_at": "2026-12-05T15:27:44.258+00:00", "redelivered": false}
+finance-worker-1  | {"ts": "2026-12-05T15:27:44.262+00:00", "event": "created", "request_id": "493ce8a337-Q1", "source": "amqp", "received_at": "2026-12-05T15:27:44.258+00:00", "processed_at": "2026-12-05T15:27:44.262+00:00"}
+finance-worker-1  | {"ts": "2026-12-05T15:27:44.262+00:00", "event": "received", "source": "amqp", "request_id": "493ce8a337-Q2", "received_at": "2026-12-05T15:27:44.262+00:00", "redelivered": false}
+finance-worker-1  | {"ts": "2026-12-05T15:27:44.265+00:00", "event": "created", "request_id": "493ce8a337-Q2", "source": "amqp", "received_at": "2026-12-05T15:27:44.262+00:00", "processed_at": "2026-12-05T15:27:44.265+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:30.771+00:00", "event": "sent", "mode": "rest", "request_id": "493ce8a337-S01", "sent_at": "2026-12-05T15:27:30.771+00:00"}
+finance-worker-1  | {"ts": "2026-12-05T15:27:58.479+00:00", "event": "received", "source": "amqp", "request_id": "493ce8a337-P01", "received_at": "2026-12-05T15:27:58.479+00:00", "redelivered": false}
+finance-worker-1  | {"ts": "2026-12-05T15:27:58.484+00:00", "event": "created", "request_id": "493ce8a337-P01", "source": "amqp", "received_at": "2026-12-05T15:27:58.479+00:00", "processed_at": "2026-12-05T15:27:58.484+00:00"}
+finance-worker-1  | {"ts": "2026-12-05T15:27:59.175+00:00", "event": "received", "source": "amqp", "request_id": "493ce8a337-D01", "received_at": "2026-12-05T15:27:59.175+00:00", "redelivered": false}
+finance-worker-1  | {"ts": "2026-12-05T15:27:59.181+00:00", "event": "created", "request_id": "493ce8a337-D01", "source": "amqp", "received_at": "2026-12-05T15:27:59.175+00:00", "processed_at": "2026-12-05T15:27:59.181+00:00"}
+finance-worker-1  | {"ts": "2026-12-05T15:27:59.187+00:00", "event": "received", "source": "amqp", "request_id": "493ce8a337-D01", "received_at": "2026-12-05T15:27:59.187+00:00", "redelivered": false}
+finance-worker-1  | {"ts": "2026-12-05T15:27:59.188+00:00", "event": "duplicate", "request_id": "493ce8a337-D01", "source": "amqp", "received_at": "2026-12-05T15:27:59.187+00:00", "processed_at": "2026-12-05T15:27:59.188+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:30.803+00:00", "event": "response", "request_id": "493ce8a337-S01", "mode": "rest", "http_status": 201, "sent_at": "2026-12-05T15:27:30.771+00:00", "response_at": "2026-12-05T15:27:30.803+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:30.842+00:00", "event": "sent", "mode": "amqp", "request_id": "493ce8a337-A01", "sent_at": "2026-12-05T15:27:30.842+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:30.851+00:00", "event": "response", "request_id": "493ce8a337-A01", "mode": "amqp", "http_status": 202, "sent_at": "2026-12-05T15:27:30.842+00:00", "confirmed_at": "2026-12-05T15:27:30.851+00:00", "response_at": "2026-12-05T15:27:30.851+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:34.246+00:00", "event": "sent", "mode": "rest", "request_id": "493ce8a337-DOWN", "sent_at": "2026-12-05T15:27:34.246+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:42.255+00:00", "event": "response", "request_id": "493ce8a337-DOWN", "mode": "rest", "http_status": 503, "sent_at": "2026-12-05T15:27:34.246+00:00", "response_at": "2026-12-05T15:27:42.255+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:42.259+00:00", "event": "sent", "mode": "amqp", "request_id": "493ce8a337-Q0", "sent_at": "2026-12-05T15:27:42.259+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:42.267+00:00", "event": "response", "request_id": "493ce8a337-Q0", "mode": "amqp", "http_status": 202, "sent_at": "2026-12-05T15:27:42.259+00:00", "confirmed_at": "2026-12-05T15:27:42.267+00:00", "response_at": "2026-12-05T15:27:42.267+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:42.270+00:00", "event": "sent", "mode": "amqp", "request_id": "493ce8a337-Q1", "sent_at": "2026-12-05T15:27:42.270+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:42.277+00:00", "event": "response", "request_id": "493ce8a337-Q1", "mode": "amqp", "http_status": 202, "sent_at": "2026-12-05T15:27:42.270+00:00", "confirmed_at": "2026-12-05T15:27:42.277+00:00", "response_at": "2026-12-05T15:27:42.277+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:42.281+00:00", "event": "sent", "mode": "amqp", "request_id": "493ce8a337-Q2", "sent_at": "2026-12-05T15:27:42.281+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:42.289+00:00", "event": "response", "request_id": "493ce8a337-Q2", "mode": "amqp", "http_status": 202, "sent_at": "2026-12-05T15:27:42.281+00:00", "confirmed_at": "2026-12-05T15:27:42.289+00:00", "response_at": "2026-12-05T15:27:42.289+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:49.181+00:00", "event": "sent", "mode": "amqp", "request_id": "493ce8a337-P01", "sent_at": "2026-12-05T15:27:49.181+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:49.191+00:00", "event": "response", "request_id": "493ce8a337-P01", "mode": "amqp", "http_status": 202, "sent_at": "2026-12-05T15:27:49.181+00:00", "confirmed_at": "2026-12-05T15:27:49.191+00:00", "response_at": "2026-12-05T15:27:49.191+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:59.166+00:00", "event": "sent", "mode": "amqp", "request_id": "493ce8a337-D01", "sent_at": "2026-12-05T15:27:59.166+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:59.177+00:00", "event": "response", "request_id": "493ce8a337-D01", "mode": "amqp", "http_status": 202, "sent_at": "2026-12-05T15:27:59.166+00:00", "confirmed_at": "2026-12-05T15:27:59.177+00:00", "response_at": "2026-12-05T15:27:59.177+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:59.180+00:00", "event": "sent", "mode": "amqp", "request_id": "493ce8a337-D01", "sent_at": "2026-12-05T15:27:59.180+00:00"}
+academic-1        | {"ts": "2026-12-05T15:27:59.189+00:00", "event": "response", "request_id": "493ce8a337-D01", "mode": "amqp", "http_status": 202, "sent_at": "2026-12-05T15:27:59.180+00:00", "confirmed_at": "2026-12-05T15:27:59.189+00:00", "response_at": "2026-12-05T15:27:59.189+00:00"}
+finance-api-1     | {"ts": "2026-12-05T15:27:30.797+00:00", "event": "received", "source": "rest", "request_id": "493ce8a337-S01", "received_at": "2026-12-05T15:27:30.797+00:00"}
+finance-api-1     | {"ts": "2026-12-05T15:27:30.801+00:00", "event": "created", "request_id": "493ce8a337-S01", "source": "rest", "received_at": "2026-12-05T15:27:30.797+00:00", "processed_at": "2026-12-05T15:27:30.801+00:00"}
+finance-api-1     | INFO:     172.18.0.1:52828 - "GET /charges/493ce8a337-S01 HTTP/1.1" 200 OK
+finance-api-1     | INFO:     172.18.0.1:52832 - "GET /charges/493ce8a337-A01 HTTP/1.1" 200 OK
+finance-api-1     | INFO:     172.18.0.1:48194 - "GET /charges/493ce8a337-Q0 HTTP/1.1" 200 OK
+finance-api-1     | INFO:     172.18.0.1:48200 - "GET /charges/493ce8a337-Q1 HTTP/1.1" 200 OK
+finance-api-1     | INFO:     172.18.0.1:48206 - "GET /charges/493ce8a337-Q2 HTTP/1.1" 200 OK
+finance-api-1     | INFO:     172.18.0.1:55888 - "GET /charges/493ce8a337-P01 HTTP/1.1" 404 Not Found
+finance-api-1     | INFO:     172.18.0.1:55890 - "GET /charges/493ce8a337-P01 HTTP/1.1" 200 OK
+finance-api-1     | INFO:     172.18.0.1:55898 - "GET /charges/493ce8a337-D01 HTTP/1.1" 200 OK

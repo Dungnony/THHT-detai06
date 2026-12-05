@@ -1,0 +1,17 @@
+# Chỉ dùng cho ca 6 phần E, F của TV3. Dùng kèm compose.yaml của nhóm:
+#   docker compose -f compose.yaml -f ../tv3/scripts/tv3-tre.override.yaml up -d --no-deps --force-recreate <service>
+# Chỉ thay lệnh khởi động để nạp tre.py (chèn độ trễ quanh app.database.record); mã nguồn chung giữ nguyên.
+# Chạy lại "docker compose up -d --no-deps --force-recreate <service>" (không có -f này) để trở về bình thường.
+services:
+  finance-worker:
+    command: ["python", "/tv3/tre.py", "worker"]
+    environment:
+      TV3_TRE_SAU_GHI: ${TV3_TRE_SAU_GHI:-0}
+    volumes:
+      - ../tv3/scripts/tre.py:/tv3/tre.py:ro
+  finance-api:
+    command: ["python", "/tv3/tre.py", "api"]
+    environment:
+      TV3_TRE_TRUOC_GHI: ${TV3_TRE_TRUOC_GHI:-0}
+    volumes:
+      - ../tv3/scripts/tre.py:/tv3/tre.py:ro

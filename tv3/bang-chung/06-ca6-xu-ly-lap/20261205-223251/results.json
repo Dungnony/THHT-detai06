@@ -1,0 +1,337 @@
+{
+  "case": "06-ca6-xu-ly-lap",
+  "saved_at": "2026-12-05T22:32:51.939+07:00",
+  "config": "config.json",
+  "A_gui_lap_qua_queue": {
+    "payload": {
+      "request_id": "TV3-CA6-1205223207-103",
+      "student_id": "SV408099",
+      "semester": "2026-1",
+      "amount_vnd": 9750000
+    },
+    "lan_gui": [
+      {
+        "lan": 1,
+        "http": 202,
+        "send_id": null,
+        "sent_at": "2026-12-05T15:32:07.845+00:00",
+        "confirmed_at": "2026-12-05T15:32:07.854+00:00"
+      },
+      {
+        "lan": 2,
+        "http": 202,
+        "send_id": null,
+        "sent_at": "2026-12-05T15:32:07.874+00:00",
+        "confirmed_at": "2026-12-05T15:32:07.882+00:00"
+      }
+    ],
+    "su_kien_worker": [
+      "created",
+      "duplicate"
+    ],
+    "so_dong_sqlite": 1,
+    "khoan_thu": {
+      "request_id": "TV3-CA6-1205223207-103",
+      "student_id": "SV408099",
+      "semester": "2026-1",
+      "amount_vnd": 9750000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:32:07.853+00:00",
+      "created_at": "2026-12-05T15:32:07.853+00:00"
+    }
+  },
+  "B_rest_khac_noi_dung": {
+    "payload": {
+      "request_id": "TV3-CA6-1205223207-103",
+      "student_id": "SV408099",
+      "semester": "2026-1",
+      "amount_vnd": 10750000
+    },
+    "http": 409,
+    "body": {
+      "request_id": "TV3-CA6-1205223207-103",
+      "detail": "request_id đã được dùng với dữ liệu khác",
+      "sent_at": "2026-12-05T15:32:08.228+00:00",
+      "response_at": "2026-12-05T15:32:08.235+00:00"
+    },
+    "khoan_thu_sau": {
+      "request_id": "TV3-CA6-1205223207-103",
+      "student_id": "SV408099",
+      "semester": "2026-1",
+      "amount_vnd": 9750000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:32:07.853+00:00",
+      "created_at": "2026-12-05T15:32:07.853+00:00"
+    }
+  },
+  "C_rest_cung_noi_dung": {
+    "http": 200,
+    "body": {
+      "request_id": "TV3-CA6-1205223207-103",
+      "status": "duplicate",
+      "charge": {
+        "request_id": "TV3-CA6-1205223207-103",
+        "student_id": "SV408099",
+        "semester": "2026-1",
+        "amount_vnd": 9750000,
+        "source": "amqp",
+        "received_at": "2026-12-05T15:32:07.853+00:00",
+        "created_at": "2026-12-05T15:32:07.853+00:00"
+      },
+      "sent_at": "2026-12-05T15:32:08.261+00:00",
+      "response_at": "2026-12-05T15:32:08.269+00:00"
+    },
+    "so_dong_sau": 1
+  },
+  "D_queue_khac_noi_dung": {
+    "http": 202,
+    "su_kien_worker": [
+      "created",
+      "duplicate",
+      "conflict",
+      "rejected"
+    ],
+    "khoan_thu_sau": {
+      "request_id": "TV3-CA6-1205223207-103",
+      "student_id": "SV408099",
+      "semester": "2026-1",
+      "amount_vnd": 9750000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:32:07.853+00:00",
+      "created_at": "2026-12-05T15:32:07.853+00:00"
+    },
+    "queue_sau": {
+      "at": "2026-12-05T22:32:08.668+07:00",
+      "exists": true,
+      "durable": true,
+      "ready": 0,
+      "unacked": 0,
+      "consumers": 1
+    }
+  },
+  "E_sap_giua_commit_va_ack": {
+    "payload": {
+      "request_id": "TV3-CA6E-1205223212-854",
+      "student_id": "SV715823",
+      "semester": "2026-1",
+      "amount_vnd": 8500000
+    },
+    "http": 202,
+    "tre_sau_commit_s": "20",
+    "commit_at": "2026-12-05T15:32:12.710+00:00",
+    "killed_at": "2026-12-05T22:32:21.369+07:00",
+    "queue_khi_chua_ack": {
+      "at": "2026-12-05T22:32:21.368+07:00",
+      "exists": true,
+      "durable": true,
+      "ready": 0,
+      "unacked": 1,
+      "consumers": 1
+    },
+    "queue_sau_kill": {
+      "at": "2026-12-05T22:32:30.929+07:00",
+      "exists": true,
+      "durable": true,
+      "ready": 1,
+      "unacked": 0,
+      "consumers": 0
+    },
+    "queue_cuoi": {
+      "at": "2026-12-05T22:32:41.323+07:00",
+      "exists": true,
+      "durable": true,
+      "ready": 0,
+      "unacked": 0,
+      "consumers": 1
+    },
+    "su_kien": [
+      "created",
+      "duplicate"
+    ],
+    "redelivered": [
+      false,
+      true
+    ],
+    "academic_so_lan_gui": 1,
+    "so_dong": 1,
+    "khoan_thu": {
+      "request_id": "TV3-CA6E-1205223212-854",
+      "student_id": "SV715823",
+      "semester": "2026-1",
+      "amount_vnd": 8500000,
+      "source": "amqp",
+      "received_at": "2026-12-05T15:32:12.702+00:00",
+      "created_at": "2026-12-05T15:32:12.703+00:00"
+    },
+    "log_worker": [
+      {
+        "ts": "2026-12-05T15:32:12.703+00:00",
+        "event": "received",
+        "source": "amqp",
+        "request_id": "TV3-CA6E-1205223212-854",
+        "received_at": "2026-12-05T15:32:12.702+00:00",
+        "redelivered": false
+      },
+      {
+        "ts": "2026-12-05T15:32:12.710+00:00",
+        "event": "created",
+        "request_id": "TV3-CA6E-1205223212-854",
+        "source": "amqp",
+        "received_at": "2026-12-05T15:32:12.702+00:00",
+        "processed_at": "2026-12-05T15:32:12.710+00:00"
+      },
+      {
+        "ts": "2026-12-05T15:32:31.726+00:00",
+        "event": "received",
+        "source": "amqp",
+        "request_id": "TV3-CA6E-1205223212-854",
+        "received_at": "2026-12-05T15:32:31.726+00:00",
+        "redelivered": true
+      },
+      {
+        "ts": "2026-12-05T15:32:31.726+00:00",
+        "event": "duplicate",
+        "request_id": "TV3-CA6E-1205223212-854",
+        "source": "amqp",
+        "received_at": "2026-12-05T15:32:31.726+00:00",
+        "processed_at": "2026-12-05T15:32:31.726+00:00"
+      }
+    ]
+  },
+  "F_timeout_roi_gui_lai": {
+    "payload": {
+      "request_id": "TV3-CA6F-1205223243-603",
+      "student_id": "SV303727",
+      "semester": "2026-1",
+      "amount_vnd": 8500000
+    },
+    "lan_1": {
+      "http": 504,
+      "ms": 3023,
+      "ms_academic": 3009,
+      "body": {
+        "request_id": "TV3-CA6F-1205223243-603",
+        "detail": "Hết thời gian chờ Finance. Tra cứu theo request_id.",
+        "sent_at": "2026-12-05T15:32:43.851+00:00",
+        "response_at": "2026-12-05T15:32:46.860+00:00"
+      }
+    },
+    "tra_sau_timeout": {
+      "http": 200,
+      "charge": {
+        "request_id": "TV3-CA6F-1205223243-603",
+        "student_id": "SV303727",
+        "semester": "2026-1",
+        "amount_vnd": 8500000,
+        "source": "rest",
+        "received_at": "2026-12-05T15:32:43.866+00:00",
+        "created_at": "2026-12-05T15:32:48.867+00:00"
+      }
+    },
+    "processed_at": "2026-12-05T15:32:48.871+00:00",
+    "ms_tu_gui_den_commit": 5020,
+    "lan_2_gui_lai": {
+      "http": 200,
+      "ms": 19,
+      "body": {
+        "request_id": "TV3-CA6F-1205223243-603",
+        "status": "duplicate",
+        "charge": {
+          "request_id": "TV3-CA6F-1205223243-603",
+          "student_id": "SV303727",
+          "semester": "2026-1",
+          "amount_vnd": 8500000,
+          "source": "rest",
+          "received_at": "2026-12-05T15:32:43.866+00:00",
+          "created_at": "2026-12-05T15:32:48.867+00:00"
+        },
+        "sent_at": "2026-12-05T15:32:51.333+00:00",
+        "response_at": "2026-12-05T15:32:51.349+00:00"
+      }
+    },
+    "so_dong": 1
+  },
+  "ket_luan": "ĐẠT",
+  "tieu_chi": [
+    {
+      "tieu_chi": "A: cả 2 lần gửi đều được broker nhận (202)",
+      "dat": true,
+      "chi_tiet": "[202, 202]"
+    },
+    {
+      "tieu_chi": "A: đúng 1 dòng trong SQLite",
+      "dat": true,
+      "chi_tiet": "1 dòng"
+    },
+    {
+      "tieu_chi": "A: log worker có 1 created và 1 duplicate",
+      "dat": true,
+      "chi_tiet": "['created', 'duplicate']"
+    },
+    {
+      "tieu_chi": "A: khoản thu khớp payload",
+      "dat": true,
+      "chi_tiet": ""
+    },
+    {
+      "tieu_chi": "B: trả 409 khi cùng ID khác dữ liệu",
+      "dat": true,
+      "chi_tiet": "nhận 409"
+    },
+    {
+      "tieu_chi": "B: số tiền cũ giữ nguyên",
+      "dat": true,
+      "chi_tiet": ""
+    },
+    {
+      "tieu_chi": "C: không tạo thêm dòng (vẫn 1)",
+      "dat": true,
+      "chi_tiet": "HTTP 200"
+    },
+    {
+      "tieu_chi": "D: worker ghi conflict rồi reject (không đưa lại queue), không sửa khoản thu",
+      "dat": true,
+      "chi_tiet": "Academic trả 202; sự kiện ['created', 'duplicate', 'conflict', 'rejected']"
+    },
+    {
+      "tieu_chi": "E: khi worker chưa ack, queue có Unacked = 1",
+      "dat": true,
+      "chi_tiet": "{\"at\": \"2026-12-05T22:32:21.368+07:00\", \"exists\": true, \"durable\": true, \"ready\": 0, \"unacked\": 1, \"consumers\": 1}"
+    },
+    {
+      "tieu_chi": "E: sau khi kill, thông điệp đã commit quay lại queue (Ready = 1)",
+      "dat": true,
+      "chi_tiet": "{\"at\": \"2026-12-05T22:32:30.929+07:00\", \"exists\": true, \"durable\": true, \"ready\": 1, \"unacked\": 0, \"consumers\": 0}"
+    },
+    {
+      "tieu_chi": "E: lần giao lại được đánh dấu redelivered và ghi nhận duplicate",
+      "dat": true,
+      "chi_tiet": "['created', 'duplicate'], redelivered=[False, True]"
+    },
+    {
+      "tieu_chi": "E: Academic chỉ gửi 1 lần (giao lại do broker, không phải gửi mới)",
+      "dat": true,
+      "chi_tiet": "1 sự kiện sent trong log academic"
+    },
+    {
+      "tieu_chi": "E: vẫn đúng 1 dòng SQLite",
+      "dat": true,
+      "chi_tiet": "1 dòng"
+    },
+    {
+      "tieu_chi": "F: lần 1 Academic nhận 504 (timeout)",
+      "dat": true,
+      "chi_tiet": "nhận 504"
+    },
+    {
+      "tieu_chi": "F: dù 504, Finance vẫn đã tạo khoản thu",
+      "dat": true,
+      "chi_tiet": "Academic tưởng thất bại nhưng Finance đã commit"
+    },
+    {
+      "tieu_chi": "F: gửi lại cùng request_id không tạo thêm (duplicate, 1 dòng)",
+      "dat": true,
+      "chi_tiet": "HTTP 200, 1 dòng"
+    }
+  ]
+}

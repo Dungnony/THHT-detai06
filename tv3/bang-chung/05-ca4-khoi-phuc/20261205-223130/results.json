@@ -1,0 +1,147 @@
+{
+  "case": "05-ca4-khoi-phuc",
+  "saved_at": "2026-12-05T22:31:30.000+07:00",
+  "config": "config.json",
+  "nguon": "TV3 tự diễn tập ca 3",
+  "queue_ban_dau": {
+    "at": "2026-12-05T22:30:18.062+07:00",
+    "exists": true,
+    "durable": true,
+    "ready": 0,
+    "unacked": 0,
+    "consumers": 1
+  },
+  "dung_finance_at": "2026-12-05T22:30:21.478+07:00",
+  "rest_khi_dung": {
+    "payload": {
+      "request_id": "TV3-CA3R-1205223026-435",
+      "student_id": "SV729498",
+      "semester": "2026-1",
+      "amount_vnd": 12000000
+    },
+    "http": 503,
+    "body": {
+      "request_id": "TV3-CA3R-1205223026-435",
+      "detail": "Không kết nối được Finance",
+      "sent_at": "2026-12-05T15:30:28.564+00:00",
+      "response_at": "2026-12-05T15:30:32.570+00:00"
+    },
+    "ms": 6048
+  },
+  "queue_truoc_khoi_phuc": {
+    "at": "2026-12-05T22:30:46.797+07:00",
+    "exists": true,
+    "durable": true,
+    "ready": 3,
+    "unacked": 0,
+    "consumers": 0
+  },
+  "tra_khi_dung": {
+    "http": null,
+    "body": {
+      "error": "URLError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    }
+  },
+  "cho_chup_anh_giay": 25.0,
+  "bat_lai_at": "2026-12-05T22:31:15.833+07:00",
+  "queue_sau_khoi_phuc": {
+    "at": "2026-12-05T22:31:21.545+07:00",
+    "exists": true,
+    "durable": true,
+    "ready": 0,
+    "unacked": 0,
+    "consumers": 1
+  },
+  "khoan_thu": [
+    {
+      "request_id": "TV3-CA3A1-1205223032-779",
+      "http_gui": 202,
+      "http_tra": 200,
+      "khop": true,
+      "sent_at": "2026-12-05T15:30:34.602+00:00",
+      "confirmed_at": "2026-12-05T15:30:34.611+00:00",
+      "received_at": "2026-12-05T15:31:16.751+00:00",
+      "created_at": "2026-12-05T15:31:16.751+00:00",
+      "processed_at": "2026-12-05T15:31:16.759+00:00",
+      "so_lan_created": 1,
+      "so_dong_sqlite": 1,
+      "ms_cho_den_commit": 42157
+    },
+    {
+      "request_id": "TV3-CA3A2-1205223034-435",
+      "http_gui": 202,
+      "http_tra": 200,
+      "khop": true,
+      "sent_at": "2026-12-05T15:30:36.652+00:00",
+      "confirmed_at": "2026-12-05T15:30:36.669+00:00",
+      "received_at": "2026-12-05T15:31:16.759+00:00",
+      "created_at": "2026-12-05T15:31:16.760+00:00",
+      "processed_at": "2026-12-05T15:31:16.763+00:00",
+      "so_lan_created": 1,
+      "so_dong_sqlite": 1,
+      "ms_cho_den_commit": 40111
+    },
+    {
+      "request_id": "TV3-CA3A3-1205223036-832",
+      "http_gui": 202,
+      "http_tra": 200,
+      "khop": true,
+      "sent_at": "2026-12-05T15:30:38.693+00:00",
+      "confirmed_at": "2026-12-05T15:30:38.701+00:00",
+      "received_at": "2026-12-05T15:31:16.764+00:00",
+      "created_at": "2026-12-05T15:31:16.764+00:00",
+      "processed_at": "2026-12-05T15:31:16.767+00:00",
+      "so_lan_created": 1,
+      "so_dong_sqlite": 1,
+      "ms_cho_den_commit": 38074
+    }
+  ],
+  "ket_luan": "ĐẠT",
+  "tieu_chi": [
+    {
+      "tieu_chi": "REST khi Finance dừng trả 503 hoặc 504",
+      "dat": true,
+      "chi_tiet": "nhận 503"
+    },
+    {
+      "tieu_chi": "Async TV3-CA3A1-1205223032-779 trả 202",
+      "dat": true,
+      "chi_tiet": "nhận 202"
+    },
+    {
+      "tieu_chi": "Async TV3-CA3A2-1205223034-435 trả 202",
+      "dat": true,
+      "chi_tiet": "nhận 202"
+    },
+    {
+      "tieu_chi": "Async TV3-CA3A3-1205223036-832 trả 202",
+      "dat": true,
+      "chi_tiet": "nhận 202"
+    },
+    {
+      "tieu_chi": "Trước khôi phục: Ready = 3, Consumers = 0",
+      "dat": true,
+      "chi_tiet": "{\"at\": \"2026-12-05T22:30:46.797+07:00\", \"exists\": true, \"durable\": true, \"ready\": 3, \"unacked\": 0, \"consumers\": 0}"
+    },
+    {
+      "tieu_chi": "Sau khôi phục: Ready = 0 và Unacked = 0, có consumer",
+      "dat": true,
+      "chi_tiet": "{\"at\": \"2026-12-05T22:31:21.545+07:00\", \"exists\": true, \"durable\": true, \"ready\": 0, \"unacked\": 0, \"consumers\": 1}"
+    },
+    {
+      "tieu_chi": "TV3-CA3A1-1205223032-779 có trong Finance, khớp payload, đúng 1 dòng",
+      "dat": true,
+      "chi_tiet": "GET 200, dòng 1"
+    },
+    {
+      "tieu_chi": "TV3-CA3A2-1205223034-435 có trong Finance, khớp payload, đúng 1 dòng",
+      "dat": true,
+      "chi_tiet": "GET 200, dòng 1"
+    },
+    {
+      "tieu_chi": "TV3-CA3A3-1205223036-832 có trong Finance, khớp payload, đúng 1 dòng",
+      "dat": true,
+      "chi_tiet": "GET 200, dòng 1"
+    }
+  ]
+}

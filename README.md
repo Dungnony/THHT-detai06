@@ -1,5 +1,8 @@
 # Chủ đề 06 – So sánh tích hợp đồng bộ và bất đồng bộ thông qua Middleware
 
+> **BẢN CŨ – CHỈ ĐỂ THAM KHẢO.** Hệ thống ở gốc repo (`app/`, `compose.yaml`, `Dockerfile`, `demo/`, `dev/`, `evidence/`) là bản TV3 **dựng lại** trong lúc chưa có mã của nhóm, dùng cho các lượt thử ngày 03–04/12/2026.
+> Từ 05/12/2026, hệ thống chính thức là **mã nguồn chung của nhóm trong thư mục [`chu-de-06/`](chu-de-06/)**. Các script và số liệu của TV3 (`tv3/`) đều chạy trên mã chung. Bằng chứng TV3 ngày 03–04/12 trong `tv3/bang-chung/` thuộc bản cũ này.
+
 Academic gửi yêu cầu tạo khoản học phí sang Finance theo hai cách:
 1. **Đồng bộ:** `POST /sync/tuition` gọi thẳng REST `POST /charges` của Finance và chờ kết quả.
 2. **Bất đồng bộ:** `POST /async/tuition` gửi thông điệp vào queue `tuition.create` của RabbitMQ. Finance Worker nhận và ghi khoản thu.

@@ -1,0 +1,2 @@
+{"ts": "2026-12-05T15:28:22.264+00:00", "event": "received", "source": "amqp", "request_id": "TV3-CA2-1205222820-802", "received_at": "2026-12-05T15:28:22.264+00:00", "redelivered": false}
+{"ts": "2026-12-05T15:28:22.271+00:00", "event": "created", "request_id": "TV3-CA2-1205222820-802", "source": "amqp", "received_at": "2026-12-05T15:28:22.264+00:00", "processed_at": "2026-12-05T15:28:22.271+00:00"}
