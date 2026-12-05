@@ -64,3 +64,8 @@
 - Chạy lại ca 6: **16/16** (`06-ca6-xu-ly-lap/20261205-225037`, `worker-events.log` 12 dòng). Lượt này thay lượt `223251` làm lượt chính thức. Số mới: 6A commit sau 19 ms; 6E commit 22:49:56.966, kill 22:50:06.605, Ready = 1 lúc 22:50:16.690, giao lại (redelivered = true) lúc 22:50:17.490 → `duplicate`; 6F 504 sau 3 008 ms, Finance commit ở +5 021 ms, gửi lại 200 `duplicate`.
 - Cập nhật số ca 6 trong `bao-cao/02`, `bang-doi-chieu-id.md` (không còn ô trống), `trinh-bay/ket-luan.md`, `kich-ban-demo-3-phut.md`, `CLAUDE.md`; xuất lại báo cáo PDF (10 trang) và slide PDF (5 trang).
 - Cập nhật deck trên claude.ai (phiên bản 7): số liệu mã chung 05/12 và 2 ảnh queue mới.
+
+### Kiểm tra chéo ca 1 (tối 05/12)
+- Chưa có bằng chứng riêng của TV1, nên dùng bằng chứng chung `chu-de-06/evidence/493ce8a337` (do `demo/run.py` sinh). Thêm script `scripts/kiem_tra_cheo_ca1.py`: đi hết checklist trên `results.json` + `events.log`, tra lại ID trên Finance, tự thử thêm ca số tiền âm (ID `TV3-CA1NEG-…`). Kết quả **8/8** (`07-kiem-tra-cheo-ca1/20261205-225536`): ca 1 201 sau 32 ms, commit sau 30 ms, khớp đủ 3 trường; số tiền âm 422, tra lại 404.
+- Viết lại `bao-cao/03-nhan-xet-ca1-cho-TV1.md` (không còn chỗ [ĐIỀN]), có 4 góp ý: thêm ca số tiền âm, `verify_row` so đủ 3 trường, in số thời gian, và ca 3 của lượt nhóm là 503 sau **8 009 ms** (TV3: 4 006 ms).
+- Vì hai lượt chênh nhau (4 006 và 8 009 ms), ghi "503 sau 4–8 giây, lâu hơn timeout 3 s" trong `bao-cao/02`, `trinh-bay/ket-luan.md`, `van-dap.md` câu 7 và báo cáo PDF (xuất lại, 10 trang). `tong_hop.py` thêm dòng kiểm tra chéo ca 1.

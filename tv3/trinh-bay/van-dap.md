@@ -19,7 +19,7 @@ Không làm được giữa broker và một DB riêng nếu không có giao d�
 Chưa. Durable chỉ giữ *queue*. Thông điệp cũng phải persistent (`delivery_mode=2`). Broker cần volume riêng và hostname cố định để khởi động lại vẫn đọc được dữ liệu cũ (ca 5 của TV2).
 
 **7. Khi Finance ngừng, REST trả 503 hay 504? Khác nhau thế nào?**
-503 là không kết nối được, Finance tắt hẳn (ca 3: 503 sau 4 006 ms; trong Docker, gần như toàn bộ là thời gian DNS báo không có tên `finance-api`, đã đo được 4 006 ms). 504 là kết nối được nhưng Finance trả lời quá 3 giây (ca 6F). Với 504, Finance **có thể đã ghi rồi**.
+503 là không kết nối được, Finance tắt hẳn (ca 3: 503 sau 4 006 ms; trong Docker, gần như toàn bộ là thời gian DNS báo không có tên `finance-api`, đã đo được 4 006 ms; lượt demo chung của nhóm là 8 009 ms, tức thời gian này dao động 4–8 giây). 504 là kết nối được nhưng Finance trả lời quá 3 giây (ca 6F). Với 504, Finance **có thể đã ghi rồi**.
 
 **8. Academic nhận 504 thì nên làm gì?**
 Không được coi là thất bại chắc chắn. Nên tra lại `GET /charges/{id}` hoặc gửi lại **cùng `request_id`**. Ca 6F: gửi lại nhận `duplicate`, vẫn 1 dòng.

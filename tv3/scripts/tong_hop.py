@@ -9,9 +9,10 @@ from datetime import datetime, timedelta, timezone
 
 import tv3lib as t
 
-CASES = ["02-trien-khai", "04-doi-chieu-ca1-ca2", "05-ca4-khoi-phuc", "06-ca6-xu-ly-lap"]
+CASES = ["02-trien-khai", "04-doi-chieu-ca1-ca2", "05-ca4-khoi-phuc", "06-ca6-xu-ly-lap", "07-kiem-tra-cheo-ca1"]
 NAMES = {"02-trien-khai": "Kiểm tra triển khai", "04-doi-chieu-ca1-ca2": "Đối chiếu ca 1, 2",
-         "05-ca4-khoi-phuc": "Ca 3 + 4: gián đoạn và khôi phục", "06-ca6-xu-ly-lap": "Ca 6: xử lý lặp"}
+         "05-ca4-khoi-phuc": "Ca 3 + 4: gián đoạn và khôi phục", "06-ca6-xu-ly-lap": "Ca 6: xử lý lặp",
+         "07-kiem-tra-cheo-ca1": "Kiểm tra chéo ca 1 (bằng chứng nhóm)"}
 
 
 def latest(case):

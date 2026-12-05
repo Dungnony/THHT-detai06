@@ -10,6 +10,7 @@ Tệp này do `tv3/scripts/tong_hop.py` sinh ra từ bằng chứng mới nhất
 | Đối chiếu ca 1, 2 | `04-doi-chieu-ca1-ca2/20261205-223301` | ĐẠT | 4/4 |
 | Ca 3 + 4: gián đoạn và khôi phục | `05-ca4-khoi-phuc/20261205-223403` | ĐẠT | 9/9 |
 | Ca 6: xử lý lặp | `06-ca6-xu-ly-lap/20261205-225037` | ĐẠT | 16/16 |
+| Kiểm tra chéo ca 1 (bằng chứng nhóm) | `07-kiem-tra-cheo-ca1/20261205-225536` | ĐẠT | 8/8 |
 
 ## Bảng đối chiếu ID
 

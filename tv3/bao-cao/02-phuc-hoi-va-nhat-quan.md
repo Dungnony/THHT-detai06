@@ -50,7 +50,7 @@ Thời gian từ lúc gửi đến lúc commit của 3 yêu cầu là *34 063 �
 
 **Nhận xét:**
 - Luồng REST thất bại (503), nhưng **không nhanh**: mất *4 006 ms*, dù `HTTP_TIMEOUT_SECONDS` chỉ là 3 giây. Academic phải tự quyết định gửi lại hay báo lỗi cho người dùng.
-  - Nguyên nhân (đã đo ngày 05/12): khi container `finance-api` dừng, DNS nội bộ của Docker không còn tên `finance-api`. Lệnh tra tên từ trong container `academic` mất *4 006 ms* mới báo lỗi `No address associated with hostname`; gọi bằng httpx thì `ConnectError` sau *4 038 ms*. Bước tra tên này nằm ngoài timeout của httpx.
+  - Nguyên nhân (đã đo ngày 05/12): khi container `finance-api` dừng, DNS nội bộ của Docker không còn tên `finance-api`. Lệnh tra tên từ trong container `academic` mất *4 006 ms* mới báo lỗi `No address associated with hostname`; gọi bằng httpx thì `ConnectError` sau *4 038 ms*. Bước tra tên này nằm ngoài timeout của httpx. Thời gian này không cố định: lượt `demo/run.py` của nhóm (`chu-de-06/evidence/493ce8a337`) đo được *8 009 ms* cho cùng tình huống. Vì vậy kết luận đúng là "503 sau 4–8 giây, lâu hơn timeout 3 s".
   - Ý nghĩa: với đồng bộ, Finance ngừng không chỉ làm yêu cầu thất bại mà còn có thể **giữ người gọi chờ lâu hơn timeout đã đặt**. Luồng async không bị ảnh hưởng vì Academic chỉ nói chuyện với RabbitMQ.
 - Luồng async không mất yêu cầu nào. Người gọi nhận 202 ngay, Finance xử lý bù khi chạy lại, không ai phải gửi lại.
 - Dữ liệu hai bên chỉ khớp *sau khi* Finance phục hồi. Trong lúc gián đoạn, Academic đã "nhận" yêu cầu nhưng Finance chưa có khoản thu. Đó là nhất quán cuối cùng.

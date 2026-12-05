@@ -1,0 +1,156 @@
+{
+  "case": "07-kiem-tra-cheo-ca1",
+  "saved_at": "2026-12-05T22:55:36.468+07:00",
+  "config": "config.json",
+  "bang_chung_nhom": "chu-de-06/evidence/493ce8a337",
+  "ca1": {
+    "request_id": "493ce8a337-S01",
+    "http": 201,
+    "phan_hoi": {
+      "request_id": "493ce8a337-S01",
+      "status": "created",
+      "charge": {
+        "request_id": "493ce8a337-S01",
+        "student_id": "SV001",
+        "semester": "2026-1",
+        "amount_vnd": 1500000,
+        "source": "rest",
+        "received_at": "2026-12-05T15:27:30.797+00:00",
+        "created_at": "2026-12-05T15:27:30.797+00:00"
+      },
+      "sent_at": "2026-12-05T15:27:30.771+00:00",
+      "response_at": "2026-12-05T15:27:30.803+00:00"
+    },
+    "tra_cuu_trong_bang_chung": {
+      "request_id": "493ce8a337-S01",
+      "student_id": "SV001",
+      "semester": "2026-1",
+      "amount_vnd": 1500000,
+      "source": "rest",
+      "received_at": "2026-12-05T15:27:30.797+00:00",
+      "created_at": "2026-12-05T15:27:30.797+00:00"
+    },
+    "su_kien_log": [
+      {
+        "ts": "2026-12-05T15:27:30.771+00:00",
+        "event": "sent",
+        "mode": "rest",
+        "request_id": "493ce8a337-S01",
+        "sent_at": "2026-12-05T15:27:30.771+00:00",
+        "_service": "academic-1"
+      },
+      {
+        "ts": "2026-12-05T15:27:30.803+00:00",
+        "event": "response",
+        "request_id": "493ce8a337-S01",
+        "mode": "rest",
+        "http_status": 201,
+        "sent_at": "2026-12-05T15:27:30.771+00:00",
+        "response_at": "2026-12-05T15:27:30.803+00:00",
+        "_service": "academic-1"
+      },
+      {
+        "ts": "2026-12-05T15:27:30.797+00:00",
+        "event": "received",
+        "source": "rest",
+        "request_id": "493ce8a337-S01",
+        "received_at": "2026-12-05T15:27:30.797+00:00",
+        "_service": "finance-api-1"
+      },
+      {
+        "ts": "2026-12-05T15:27:30.801+00:00",
+        "event": "created",
+        "request_id": "493ce8a337-S01",
+        "source": "rest",
+        "received_at": "2026-12-05T15:27:30.797+00:00",
+        "processed_at": "2026-12-05T15:27:30.801+00:00",
+        "_service": "finance-api-1"
+      }
+    ],
+    "processed_at": "2026-12-05T15:27:30.801+00:00",
+    "ms_den_phan_hoi": 32,
+    "ms_den_commit": 30,
+    "tv3_tra_lai": {
+      "http": 200,
+      "charge": {
+        "request_id": "493ce8a337-S01",
+        "student_id": "SV001",
+        "semester": "2026-1",
+        "amount_vnd": 1500000,
+        "source": "rest",
+        "received_at": "2026-12-05T15:27:30.797+00:00",
+        "created_at": "2026-12-05T15:27:30.797+00:00"
+      }
+    }
+  },
+  "so_tien_am": {
+    "payload": {
+      "request_id": "TV3-CA1NEG-1205225536-623",
+      "student_id": "SV104957",
+      "semester": "2026-1",
+      "amount_vnd": -1500000
+    },
+    "http": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "greater_than",
+          "loc": [
+            "body",
+            "amount_vnd"
+          ],
+          "msg": "Input should be greater than 0",
+          "input": -1500000,
+          "ctx": {
+            "gt": 0
+          }
+        }
+      ]
+    },
+    "tra_cuu": 404,
+    "ghi_chu": "bằng chứng nhóm không có ca này; TV3 tự thử"
+  },
+  "ket_luan": "ĐẠT",
+  "tieu_chi": [
+    {
+      "tieu_chi": "Payload đủ 4 trường, amount_vnd là số nguyên dương",
+      "dat": true,
+      "chi_tiet": "{\"request_id\": \"493ce8a337-S01\", \"student_id\": \"SV001\", \"semester\": \"2026-1\", \"amount_vnd\": 1500000}"
+    },
+    {
+      "tieu_chi": "POST /sync/tuition trả 201, có sent_at và response_at",
+      "dat": true,
+      "chi_tiet": "HTTP 201, 32 ms"
+    },
+    {
+      "tieu_chi": "Tra cứu trong bằng chứng nhóm khớp sinh viên, học kỳ, số tiền",
+      "dat": true,
+      "chi_tiet": "lệch: không"
+    },
+    {
+      "tieu_chi": "Khoản thu có source = rest",
+      "dat": true,
+      "chi_tiet": "rest"
+    },
+    {
+      "tieu_chi": "Có phản hồi JSON gốc và log của Academic lẫn Finance",
+      "dat": true,
+      "chi_tiet": "academic-1:response, academic-1:sent, finance-api-1:created, finance-api-1:received"
+    },
+    {
+      "tieu_chi": "ID ca 1 không bị dùng lại ở ca khác",
+      "dat": true,
+      "chi_tiet": "1 lần gửi dùng ID này"
+    },
+    {
+      "tieu_chi": "TV3 tra lại trên Finance: vẫn có, khớp payload, đúng 1 dòng",
+      "dat": true,
+      "chi_tiet": "GET 200, 1 dòng"
+    },
+    {
+      "tieu_chi": "Số tiền âm bị từ chối 422 và không tạo khoản thu (TV3 tự thử)",
+      "dat": true,
+      "chi_tiet": "POST 422, GET 404"
+    }
+  ]
+}

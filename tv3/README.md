@@ -12,7 +12,7 @@ Phạm vi: YC02, YC05, YC07, YC08. Gồm tra cứu khoản thu, phục hồi sau
 | `scripts/ca6_xu_ly_lap.py` | 06/12 – Ca 6 (A–D, thêm E: worker chết trước ack, F: timeout rồi gửi lại) |
 | `scripts/tong_hop.py` → `bao-cao/bang-doi-chieu-id.md` | 07/12 – Bảng đối chiếu ID, tự sinh từ bằng chứng |
 | `bao-cao/02-phuc-hoi-va-nhat-quan.md` | 07/12 – Phần báo cáo chính |
-| `bao-cao/03-nhan-xet-ca1-cho-TV1.md` | 07/12 – Kiểm tra chéo ca 1 |
+| `scripts/kiem_tra_cheo_ca1.py` → `bao-cao/03-nhan-xet-ca1-cho-TV1.md` | 07/12 – Kiểm tra chéo ca 1 trên bằng chứng `demo/run.py` của nhóm |
 | `trinh-bay/` | 08/12 – 2 slide, kịch bản 3 phút, 15 câu vấn đáp, bảng kết luận |
 | `bang-chung/` | Kết quả mỗi lần chạy script (`results.json` + log) |
 
@@ -24,6 +24,7 @@ python tv3/scripts/kiem_tra_trien_khai.py
 python tv3/scripts/doi_chieu.py --tu-tao
 python tv3/scripts/ca4_khoi_phuc.py          # thêm --cho-chup-anh 25 để dừng 25 s lúc Ready = 3 mà chụp Management UI
 python tv3/scripts/ca6_xu_ly_lap.py --mo-phong-sap --timeout-rest
+python tv3/scripts/kiem_tra_cheo_ca1.py   # đọc lượt mới nhất trong chu-de-06/evidence/
 python tv3/scripts/tong_hop.py
 ```
 Các script chỉ cần Python 3.10 trở lên, không cần cài thêm thư viện. Trên Windows có thể phải gõ `py` thay cho `python`.
