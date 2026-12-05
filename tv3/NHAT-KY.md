@@ -58,3 +58,9 @@
 - Bản dựng lại cũ ở gốc repo (`app/`, `compose.yaml`, `demo/`, `Dockerfile`, `evidence/`, bằng chứng TV3 ngày 03–04/12) vẫn còn, chờ nhóm quyết định xóa hay giữ làm tham khảo.
 - Deck trên claude.ai (link ở mục 04/12) **chưa cập nhật**, vẫn là số cũ; dùng tệp `trinh-bay/TV3_Slides_PhucHoi_XuLyLap.pdf`.
 - Theo quyết định của người dùng: **giữ** bản dựng lại cũ, ghi rõ là bản cũ (khung lưu ý đầu `README.md` gốc, tệp `BAN-CU.md` trong `app/`, `demo/`, `dev/`, `evidence/`, dòng chú thích đầu `compose.yaml` và `Dockerfile` gốc). Commit và đẩy lên GitHub cùng thư mục mã chung `chu-de-06/`.
+
+### Sửa nốt (tối 05/12)
+- `ca6_xu_ly_lap.py`: chép log của `finance-worker` và `finance-api` trước mỗi lần tạo lại container, nên `worker-events.log` giữ đủ log của cả lượt (trước đây chỉ còn log của container cuối). Phần A lưu `processed_at` ngay sau khi chạy.
+- Chạy lại ca 6: **16/16** (`06-ca6-xu-ly-lap/20261205-225037`, `worker-events.log` 12 dòng). Lượt này thay lượt `223251` làm lượt chính thức. Số mới: 6A commit sau 19 ms; 6E commit 22:49:56.966, kill 22:50:06.605, Ready = 1 lúc 22:50:16.690, giao lại (redelivered = true) lúc 22:50:17.490 → `duplicate`; 6F 504 sau 3 008 ms, Finance commit ở +5 021 ms, gửi lại 200 `duplicate`.
+- Cập nhật số ca 6 trong `bao-cao/02`, `bang-doi-chieu-id.md` (không còn ô trống), `trinh-bay/ket-luan.md`, `kich-ban-demo-3-phut.md`, `CLAUDE.md`; xuất lại báo cáo PDF (10 trang) và slide PDF (5 trang).
+- Cập nhật deck trên claude.ai (phiên bản 7): số liệu mã chung 05/12 và 2 ảnh queue mới.

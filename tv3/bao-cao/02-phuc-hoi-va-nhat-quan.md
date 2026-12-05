@@ -2,7 +2,7 @@
 
 **Kết luận:** khi Finance ngừng, phương án bất đồng bộ không mất yêu cầu nào. Ba yêu cầu chờ trong queue và được ghi đủ khi Finance chạy lại. Cách xử lý "ack sau commit" khiến một thông điệp có thể bị xử lý lặp, nhưng khóa chính `request_id` đảm bảo mỗi yêu cầu chỉ tạo đúng một khoản thu. Điều này đúng ở cả 5 tình huống lặp đã thử.
 
-> Số liệu dưới đây (in nghiêng) lấy từ lượt chạy **mã nguồn chung của nhóm** (`chu-de-06/`) bằng Docker Compose ngày 05/12/2026 (Docker Desktop trên Windows, RabbitMQ 4.4.1). Bằng chứng: `tv3/bang-chung/05-ca4-khoi-phuc/20261205-223403/` (kèm 2 ảnh Management UI) và `tv3/bang-chung/06-ca6-xu-ly-lap/20261205-223251/`. Log của mã chung ghi giờ UTC; bảng dưới đổi sang giờ Việt Nam (UTC+7). Nếu chạy lại, chạy `tv3/scripts/tong_hop.py` rồi sửa các số in nghiêng cho khớp.
+> Số liệu dưới đây (in nghiêng) lấy từ lượt chạy **mã nguồn chung của nhóm** (`chu-de-06/`) bằng Docker Compose ngày 05/12/2026 (Docker Desktop trên Windows, RabbitMQ 4.4.1). Bằng chứng: `tv3/bang-chung/05-ca4-khoi-phuc/20261205-223403/` (kèm 2 ảnh Management UI) và `tv3/bang-chung/06-ca6-xu-ly-lap/20261205-225037/`. Log của mã chung ghi giờ UTC; bảng dưới đổi sang giờ Việt Nam (UTC+7). Nếu chạy lại, chạy `tv3/scripts/tong_hop.py` rồi sửa các số in nghiêng cho khớp.
 
 ## 2.1. Kiến thức nền
 
@@ -57,7 +57,7 @@ Thời gian từ lúc gửi đến lúc commit của 3 yêu cầu là *34 063 �
 
 ## 2.3. Ca 6: xử lý lặp
 
-Script: `tv3/scripts/ca6_xu_ly_lap.py --mo-phong-sap --timeout-rest`. Bằng chứng: `tv3/bang-chung/06-ca6-xu-ly-lap/20261205-223251/`. Kết quả **16/16 tiêu chí đạt**.
+Script: `tv3/scripts/ca6_xu_ly_lap.py --mo-phong-sap --timeout-rest`. Bằng chứng: `tv3/bang-chung/06-ca6-xu-ly-lap/20261205-225037/`. Kết quả **16/16 tiêu chí đạt**.
 
 | Phần | Tình huống lặp | Kết quả quan sát | Số dòng |
 |---|---|---|---|
@@ -66,15 +66,15 @@ Script: `tv3/scripts/ca6_xu_ly_lap.py --mo-phong-sap --timeout-rest`. Bằng ch�
 | C | REST cùng ID, cùng nội dung | 200 `duplicate`, trả lại khoản thu cũ | 1 |
 | D | RabbitMQ cùng ID, nội dung khác | Academic vẫn trả **202**. Worker ghi `conflict` rồi `rejected` (`basic_reject`, không đưa lại queue), không sửa dữ liệu | 1 |
 | E | Worker chết **sau COMMIT, trước ACK** | Xem bên dưới | 1 |
-| F | REST **timeout** (504) nhưng Finance vẫn ghi, Academic gửi lại | Lần 1: 504 sau *3 009 ms*. Finance commit ở *+5 020 ms*. Gửi lại: 200 `duplicate` | 1 |
+| F | REST **timeout** (504) nhưng Finance vẫn ghi, Academic gửi lại | Lần 1: 504 sau *3 008 ms*. Finance commit ở *+5 021 ms*. Gửi lại: 200 `duplicate` | 1 |
 
 **Cách chèn độ trễ mà không sửa mã chung.** Phần E và F cần một khoảng hở có chủ đích. TV3 không sửa `chu-de-06/app/`, mà dùng tệp `tv3/scripts/tv3-tre.override.yaml` để thay **lệnh khởi động** của container: container chạy `tv3/scripts/tre.py`, tệp này bọc hàm `database.record` của mã chung, ngủ `TV3_TRE_SAU_GHI` giây sau COMMIT (worker, phần E) hoặc `TV3_TRE_TRUOC_GHI` giây trước khi ghi (finance-api, phần F), rồi chạy đúng `app.worker.main()` hoặc `app.finance:app`. Xong mỗi phần, script tạo lại container bằng `compose.yaml` gốc.
 
 **Phần E: thông điệp được giao lại thật sự.** Worker chờ 20 giây giữa COMMIT và ACK.
-1. Worker COMMIT khoản thu lúc *22:32:12.710*. Queue lúc đó: Ready = 0, **Unacked = 1**.
-2. Kill worker lúc *22:32:21.369*, trước khi kịp ack.
-3. Queue lúc *22:32:30.929*: **Ready = 1**, Consumers = 0. RabbitMQ coi thông điệp chưa xử lý và đưa lại vào queue.
-4. Tạo lại worker bằng lệnh gốc. Lúc *22:32:31.726* worker nhận lại thông điệp với `redelivered = true`. Log của Academic chỉ có **1** sự kiện `sent` cho ID này, nên đây là thông điệp cũ được broker giao lại, không phải Academic gửi mới.
+1. Worker COMMIT khoản thu lúc *22:49:56.966*. Queue lúc đó: Ready = 0, **Unacked = 1**.
+2. Kill worker lúc *22:50:06.605*, trước khi kịp ack.
+3. Queue lúc *22:50:16.690*: **Ready = 1**, Consumers = 0. RabbitMQ coi thông điệp chưa xử lý và đưa lại vào queue.
+4. Tạo lại worker bằng lệnh gốc. Lúc *22:50:17.490* worker nhận lại thông điệp với `redelivered = true`. Log của Academic chỉ có **1** sự kiện `sent` cho ID này, nên đây là thông điệp cũ được broker giao lại, không phải Academic gửi mới.
 5. Worker thấy `request_id` đã có, ghi `duplicate`, rồi ack. Kết quả vẫn **đúng 1 dòng**.
 
 **Phần F: lặp ở luồng đồng bộ.** Timeout không có nghĩa là thất bại. Academic hết 3 giây chờ nên trả 504 ("Hết thời gian chờ Finance. Tra cứu theo request_id."), nhưng Finance vẫn chạy tiếp và commit. Nếu Academic coi 504 là "chưa tạo" rồi gửi lại với **ID mới**, sinh viên sẽ bị tính phí hai lần. Hệ thống tránh được vì Academic gửi lại với **cùng `request_id`**.

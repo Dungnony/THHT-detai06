@@ -21,13 +21,27 @@ import json
 import tv3lib as t
 
 PROCESSED = {"created", "duplicate", "conflict"}
+SNAP = {}  # dòng log JSON đã thu, giữ lại qua các lần tạo lại container (tạo lại thì log cũ mất)
+
+
+def snapshot(ids):
+    """Chép log của finance-worker và finance-api cho các ID này trước khi container bị tạo lại."""
+    for rid in ids:
+        for svc in ("finance_worker", "finance_api"):
+            for e in t.service_events(svc, rid):
+                SNAP.setdefault(json.dumps(e, ensure_ascii=False, sort_keys=True), {**e, "_service": svc})
+
+
+def snapshot_text():
+    evs = sorted(SNAP.values(), key=lambda e: (e.get("ts") or "", e.get("_service")))
+    return "\n".join(json.dumps(e, ensure_ascii=False) for e in evs) + "\n"
 
 
 def names(evs):
     return [t.event_name(e) for e in evs if t.event_name(e) in PROCESSED]
 
 
-def part_e(checks, out):
+def part_e(checks, out, ids_truoc):
     print("\nE) Mô phỏng worker chết sau COMMIT nhưng trước ACK")
     delay = "20"  # đủ rộng để kịp "giết" worker trước khi nó ack
     # Worker chạy qua tv3-tre.override.yaml: ngủ 20 s sau khi record() đã commit, trước basic_ack.
@@ -43,6 +57,7 @@ def part_e(checks, out):
     t.control("kill", "finance_worker")
     # Lấy log của container vừa bị kill trước khi tạo lại (tạo lại sẽ xóa container cũ cùng log).
     evs1 = t.worker_events(p["request_id"])
+    snapshot(ids_truoc + [p["request_id"]])
     back = t.wait_queue(lambda s: s["ready"] == 1 and s["consumers"] == 0, 30, "Ready = 1 sau khi kill")
     print(f"   Worker bị kill lúc {killed_at}; thông điệp trở lại queue: {back}")
     t.control("recreate_worker", "finance_worker")  # trở về lệnh gốc của compose.yaml
@@ -73,7 +88,7 @@ def part_e(checks, out):
     return p["request_id"]
 
 
-def part_f(checks, out):
+def part_f(checks, out, ids_truoc):
     print("\nF) REST bị timeout nhưng Finance vẫn ghi -> Academic gửi lại")
     # finance-api chạy qua tv3-tre.override.yaml: chờ 5 s trước khi ghi; Academic chờ tối đa 3 s.
     t.control("tre_finance_api", "finance_api", extra_env={"TV3_TRE_TRUOC_GHI": "5"})
@@ -85,6 +100,7 @@ def part_f(checks, out):
     code, charge = t.wait_charge(p["request_id"], timeout=15)
     print(f"   Tra Finance sau đó: HTTP {code}")
     commit = t.commit_at(p["request_id"])  # đọc trước khi tạo lại container (log sẽ mất)
+    snapshot(ids_truoc + [p["request_id"]])
     t.control("recreate_finance_api", "finance_api")  # trở về lệnh gốc của compose.yaml
     t.wait_finance_ready()
     c2, b2, ms2 = t.send_sync(p)  # Academic "thử lại" với cùng request_id
@@ -165,18 +181,19 @@ def main():
     ids = [p["request_id"]]
     if args.mo_phong_sap:
         if not t.CFG["commands"].get("tre_worker"):
-            print("Bỏ qua phần E: config không có lệnh recreate_worker")
+            print("Bỏ qua phần E: config không có lệnh tre_worker")
         else:
-            ids.append(part_e(checks, out))
+            ids.append(part_e(checks, out, list(ids)))
     if args.timeout_rest:
         if not t.CFG["commands"].get("tre_finance_api"):
-            print("Bỏ qua phần F: config không có lệnh recreate_finance_api")
+            print("Bỏ qua phần F: config không có lệnh tre_finance_api")
         else:
-            ids.append(part_f(checks, out))
+            ids.append(part_f(checks, out, list(ids)))
 
     out["ket_luan"] = t.summary(checks)
     out["tieu_chi"] = checks
-    print("Bằng chứng:", t.save_evidence("06-ca6-xu-ly-lap", out, {"worker-events.log": t.logs_text(ids)}))
+    snapshot(ids)
+    print("Bằng chứng:", t.save_evidence("06-ca6-xu-ly-lap", out, {"worker-events.log": snapshot_text()}))
 
 
 if __name__ == "__main__":

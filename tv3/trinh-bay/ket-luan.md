@@ -9,7 +9,7 @@
 | Finance ngừng | **503** sau *4 006 ms* (chờ DNS Docker báo không có `finance-api`, lâu hơn timeout 3 s), yêu cầu không được ghi | **202**, 3/3 yêu cầu chờ trong queue | Ca 3 |
 | Sau khi Finance phục hồi | Phải gửi lại | Tự xử lý bù, khoảng 0,9 s sau khi bật | Ca 4 |
 | Tính nhất quán | Mạnh: 201 nghĩa là đã ghi | Cuối cùng: 202 nghĩa là sẽ ghi (ca 4: *khoảng 34 s* sau, bằng thời gian Finance ngừng) | Ca 2, 4 |
-| Finance chậm | **504** sau *3 009 ms*, nhưng Finance vẫn ghi | Không ảnh hưởng người gọi | Ca 6F |
+| Finance chậm | **504** sau *3 008 ms*, nhưng Finance vẫn ghi | Không ảnh hưởng người gọi | Ca 6F |
 | Gửi lặp cùng ID | 200 `duplicate` / 409 nếu khác nội dung | `duplicate` / `conflict` rồi reject (chỉ trong log) | Ca 6A–D |
 | Thành phần bị lỗi giữa chừng | Người gọi nhận lỗi và phải tự xử lý (có khi sau khi chờ lâu, xem ca 3) | Broker giao lại, consumer phải idempotent | Ca 6E |
 | Báo lỗi nghiệp vụ cho bên gửi | Trực tiếp (409, 422) | Gián tiếp, cần thêm kênh phản hồi hoặc DLQ | Ca 6D |
