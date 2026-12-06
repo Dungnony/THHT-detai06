@@ -1,3 +1,0 @@
-academic running
-finance-api running
-finance-worker running

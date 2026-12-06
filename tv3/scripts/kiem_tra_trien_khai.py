@@ -45,10 +45,8 @@ def main():
         a, b = mounts.values()
         t.check(checks, "finance-api và finance-worker dùng chung volume", bool(set(a) & set(b)), str(mounts))
     else:
-        # Không có docker compose (chạy local): kiểm tra gián tiếp bằng cách đếm dòng qua đường dẫn DB.
-        n = t.count_rows(p["request_id"])
-        out["volumes"] = f"không dùng Docker; đếm trực tiếp {t.CFG['database']['path']} được {n} dòng"
-        t.check(checks, "Worker và API đọc cùng một tệp SQLite", n == 1, out["volumes"])
+        out["volumes"] = "không đọc được cấu hình docker compose"
+        t.check(checks, "finance-api và finance-worker dùng chung volume", False, out["volumes"])
 
     ps = t.run_cmd("ps")
     extras = {"ps.txt": ps.stdout if ps else ""}

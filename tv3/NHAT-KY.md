@@ -69,3 +69,23 @@
 - Chưa có bằng chứng riêng của TV1, nên dùng bằng chứng chung `chu-de-06/evidence/493ce8a337` (do `demo/run.py` sinh). Thêm script `scripts/kiem_tra_cheo_ca1.py`: đi hết checklist trên `results.json` + `events.log`, tra lại ID trên Finance, tự thử thêm ca số tiền âm (ID `TV3-CA1NEG-…`). Kết quả **8/8** (`07-kiem-tra-cheo-ca1/20261205-225536`): ca 1 201 sau 32 ms, commit sau 30 ms, khớp đủ 3 trường; số tiền âm 422, tra lại 404.
 - Viết lại `bao-cao/03-nhan-xet-ca1-cho-TV1.md` (không còn chỗ [ĐIỀN]), có 4 góp ý: thêm ca số tiền âm, `verify_row` so đủ 3 trường, in số thời gian, và ca 3 của lượt nhóm là 503 sau **8 009 ms** (TV3: 4 006 ms).
 - Vì hai lượt chênh nhau (4 006 và 8 009 ms), ghi "503 sau 4–8 giây, lâu hơn timeout 3 s" trong `bao-cao/02`, `trinh-bay/ket-luan.md`, `van-dap.md` câu 7 và báo cáo PDF (xuất lại, 10 trang). `tong_hop.py` thêm dòng kiểm tra chéo ca 1.
+
+## 2026-12-06 – Báo cáo chung của nhóm (Google Docs)
+- Đọc bản nháp báo cáo chung "Bao_cao_Chu_de_06_Ban_nhap". Công cụ Google Drive chỉ đổi được thuộc tính tệp, không ghi được nội dung, nên soạn sẵn đoạn thay thế ở `bao-cao/sua-bao-cao-chung-phan-TV3.md`: Ca 4 (8.5), Ca 6 (8.7), mục 9.2, kiểm tra chéo Ca 1, và 7 chỗ sửa (5.2, 9.1, 6.4, 6.5, 9.2). Số liệu lấy từ lượt chung `chu-de-06/evidence/493ce8a337` và bằng chứng TV3 05/12.
+- Sửa trực tiếp trên bản PDF báo cáo chung (25 trang) để nhóm xem trước: `bao-cao/Bao_cao_chung_TV3_da_sua.pdf` (28 trang). Mỗi chỗ sửa có nền xanh và nhãn S1–S13 ở lề trái. Trang 2 liệt kê vị trí và nội dung từng chỗ để chép vào Google Docs. Hai trang cuối là Phụ lục C (kiểm thử B–F, kiểm tra chéo Ca 1, thời gian chờ 503) và ảnh xem trước 8.6. Không động vào phần Ca 1, 2, 3, 5 của TV1, TV2.
+- Rà soát lại báo cáo chung theo mã nguồn chung (`chu-de-06/app/`) và phân công TV3, có tính lại các số từ `events.log`. Phát hiện thêm:
+  - 6.5 ghi `response_at` "chỉ có ở luồng đồng bộ". Sai: `reply()` ghi mốc này cho cả hai luồng.
+  - 9.2 xếp lỗi SQLite tạm thời vào nhóm xử lý lặp. Sai: lỗi này xảy ra trước COMMIT nên lần sau ra `created`. Ngoài ra Ca 6 của `run.py` chỉ thử nguồn "bên gửi gửi lại", chưa thử "broker giao lại".
+  - 9.1 viết "yêu cầu mất" cho cả 504. Không đúng: TV3 phần F cho thấy Finance vẫn ghi sau 504.
+  - Chương 10 viết "mọi yêu cầu đều mất".
+  - Báo cáo chưa có mục "phục hồi và nhất quán dữ liệu" (việc 07/12 của TV3), cột số đo Bảng 9.1 còn trống, chưa có bằng chứng ngày 03/12 và 04/12.
+- Viết lại `bao-cao/sua-bao-cao-chung-phan-TV3.md` thành hướng dẫn S1–S15 theo thứ tự trang. Mỗi mục có Tìm / Thay bằng / Vì sao. Thêm mục mới 9.3 "Phục hồi và nhất quán dữ liệu", Phụ lục C (C.1–C.5) và câu hỏi vấn đáp. Xuất lại bản xem trước `Bao_cao_chung_TV3_da_sua.pdf` (29 trang, có trang chèn mục 9.3).
+- Theo ý người dùng (chỉ sửa phần của TV3): chia hướng dẫn thành ba nhóm: TV3 tự sửa (S3, S5–S8, S11–S13, S15), TV3 + TV1 (S10), và chỉ góp ý cho TV1 (S1, S2, S4, S9, S14).
+- Xuất bản xem trước chỉ gồm phần TV3: `bao-cao/Bao_cao_chung_chi_phan_TV3.pdf` (29 trang, 10 chỗ sửa: S3, S5–S8, S10–S13, S15), thay cho bản đầy đủ `Bao_cao_chung_TV3_da_sua.pdf` (đã xóa). Bảng 9.1 chỉ điền hai dòng của TV3; checklist chỉ sửa hai dòng của TV3.
+
+## 2026-12-06 – Gỡ bản hệ thống dựng lại cũ
+- Theo yêu cầu người dùng: gỡ phần hệ thống TV3 tự dựng lại lúc đầu, giữ phần TV3 chạy trên mã chung.
+  - Gỡ ở gốc repo: `app/`, `compose.yaml`, `Dockerfile`, `.dockerignore`, `requirements.txt`, `demo/`, `dev/`, `evidence/` (và thư mục `logs/` không theo dõi).
+  - Gỡ trong `tv3/`: `scripts/config.local-linux.json` (chạy không Docker trên bản cũ), nhánh "không có docker compose" trong `kiem_tra_trien_khai.py`, mục "Chạy không Docker" trong `README.md`, `PROMPT-CLAUDE-CODE.md` (viết cho bản cũ), các lượt bằng chứng ngày 03/12 và 04/12 trong `bang-chung/` (chạy trên bản cũ).
+  - Giữ: `chu-de-06/` (mã chung, không sửa), toàn bộ script TV3 cho mã chung, bằng chứng ngày 05/12, báo cáo và trình bày.
+- Viết lại `README.md` gốc: chỉ còn hai phần, `chu-de-06/` và `tv3/`. Cập nhật mục Hiện trạng trong `CLAUDE.md`. Các tệp đã gỡ vẫn còn trong lịch sử git.

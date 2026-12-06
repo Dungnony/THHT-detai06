@@ -1,5 +1,0 @@
-NAME                         IMAGE                      COMMAND                  SERVICE          CREATED              STATUS                    PORTS
-chu-de-06-academic-1         chu-de-06-academic         "uvicorn app.academi…"   academic         About a minute ago   Up About a minute         0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
-chu-de-06-finance-api-1      chu-de-06-finance-api      "uvicorn app.finance…"   finance-api      About a minute ago   Up 36 seconds             0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
-chu-de-06-finance-worker-1   chu-de-06-finance-worker   "python -m app.worker"   finance-worker   About a minute ago   Up 8 seconds              
-chu-de-06-rabbitmq-1         rabbitmq:3.13-management   "docker-entrypoint.s…"   rabbitmq         About a minute ago   Up 21 seconds (healthy)   0.0.0.0:5672->5672/tcp, [::]:5672->5672/tcp, 0.0.0.0:15672->15672/tcp, [::]:15672->15672/tcp
